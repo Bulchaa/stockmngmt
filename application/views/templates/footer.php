@@ -1,18 +1,25 @@
 
   <footer class="main-footer">
-    <div class="pull-right hidden-xs">
+    <strong class="font-semibold text-slate-700">&copy; <?php echo $company_data['company_name'] ?? 'Yeroo Printing' ?> <?php echo date('Y') ?>.</strong>
+    <span class="text-slate-400">All rights reserved.</span>
+    <div class="pull-right">
       <a href="<?php echo base_url('documentation/index.html') ?>" target="_blank" rel="noopener"><i class="fa fa-book"></i> Documentation</a>
-      &nbsp; | &nbsp;
-      <b>Version</b> 0.1.0
+      <span class="text-slate-300">|</span>
+      <span><b>Version</b> 0.1.0</span>
     </div>
-    <strong>Copyright &copy; <?php echo $company_data['company_name'] ?? '' ?> 2023-<?php echo date('Y') ?>.</strong> All rights reserved.
   </footer>
 
-  <!-- Add the sidebar's background. This div must be placed
-       immediately after the control sidebar -->
   <div class="control-sidebar-bg"></div>
 </div>
 <!-- ./wrapper -->
 
+<script>
+  // Smoothly close flash messages that were not dismissed manually.
+  setTimeout(function () {
+    if (window.jQuery) {
+      jQuery('.alert-dismissible').fadeOut(600);
+    }
+  }, 9000);
+</script>
 </body>
 </html>

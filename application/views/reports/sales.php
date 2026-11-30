@@ -171,7 +171,6 @@
               </tr> </thead>
               
               <tbody>
-                  <tr>
                  <?php
                   if($user_data): ?> 
                    <?php foreach ($user_data as $key => $value): 

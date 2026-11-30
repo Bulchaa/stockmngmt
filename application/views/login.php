@@ -5,81 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Login | Yero Printing</title>
+    <link rel="icon" type="image/svg+xml" href="<?php echo base_url('assets/img/favicon.svg') ?>">
     <meta name="description" content="Sign in to the Yero Printing dashboard.">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-                        script: ['Pacifico', 'cursive']
-                    },
-                    animation: {
-                        'float': 'float 5s ease-in-out infinite',
-                        'float-slow': 'float 7s ease-in-out infinite',
-                        'pulse-slow': 'pulse 3s ease-in-out infinite'
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-15px)' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Local Tailwind CSS build (no CDN) -->
+    <link rel="stylesheet" href="<?php echo base_url('assets/css/tailwind.css') ?>">
 
     <style>
-        body {
-            overflow-x: hidden;
-        }
-
-        .gradient-text {
-            background: linear-gradient(90deg, #f97316, #ec4899, #8b5cf6, #06b6d4);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .hero-gradient {
-            background:
-                radial-gradient(circle at 15% 20%, rgba(249,115,22,.20), transparent 28%),
-                radial-gradient(circle at 80% 15%, rgba(236,72,153,.20), transparent 30%),
-                radial-gradient(circle at 70% 80%, rgba(6,182,212,.18), transparent 28%),
-                #fff;
-        }
-
-        .glass {
-            background: rgba(255,255,255,.72);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-        }
-
-        .blob {
-            position: absolute;
-            border-radius: 9999px;
-            filter: blur(1px);
-            opacity: .65;
-            pointer-events: none;
-        }
-
-        .field-icon {
-            transition: color .2s ease;
-        }
+        body { overflow-x: hidden; }
     </style>
 </head>
 
-<body class="font-sans min-h-screen grid lg:grid-cols-2 bg-[#0f1115]">
+<body class="grid min-h-screen bg-[#0f1115] font-sans lg:grid-cols-2">
 
     <!-- ========================================================= -->
     <!-- LEFT BRAND PANEL (desktop only)                          -->

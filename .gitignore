@@ -38,3 +38,7 @@ site.html
 .DS_Store
 
 marketing/*
+
+# Node / Tailwind build tooling
+/node_modules/
+npm-debug.log*
