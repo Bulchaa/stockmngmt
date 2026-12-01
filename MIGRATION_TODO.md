@@ -1,0 +1,306 @@
+# Tailwind UI Migration — Full Process & TODO
+
+> **Repo:** https://github.com/Bulchaa/stockmngmt.git (`main`)
+> **Stack:** CodeIgniter 3 (PHP) + local Tailwind CSS 3.4 build (no CDN)
+> **Status legend:** `[ ]` pending · `[x]` done · `[~]` in progress
+> **Update this file as you complete items — it is the single source of truth for the migration.**
+
+---
+
+## 0. Where we are today (audit snapshot)
+
+| Layer | Status |
+|---|---|
+| Tailwind pipeline: `tailwind.config.js`, `package.json`, local build | ✅ done |
+| Design tokens: brand palette, `shadow-card`, Inter font, animations | ✅ done |
+| App shell: `templates/header.php`, `side_menubar.php`, `header_menu.php`, `footer.php` | ✅ done |
+| `login.php`, `dashboard.php` | ✅ done |
+| **45 content views under `application/views/**`** | ❌ still Bootstrap 3 / AdminLTE markup |
+| Bootstrap 3 CSS + ~15 legacy plugin CSS/JS in `header.php` | ⚠️ still required by legacy views |
+| Compat layer in `assets/css/tailwind.src.css` (~1,000 lines) | ⚠️ crutch — must shrink to ~0 at the end |
+
+**Why the compat layer matters:** legacy views still emit `.box`, `.btn`, `.row`, `.col-md-6`,
+`.alert`, `.form-group`… The compat layer restyles those with Tailwind so pages look modern *today*.
+Every converted view removes one dependency on it. The migration is finished when the compat layer
+can be deleted with no visual change.
+
+---
+
+## 1. Ground rules (read before touching anything)
+
+- [ ] **Never hand-edit `assets/css/tailwind.css`** (it is generated + minified).
+      Rebuild with `npm run build:css`, or `npm run watch:css` while working.
+- [ ] Edit styles only in `assets/css/tailwind.src.css` (tokens → `tailwind.config.js`).
+- [ ] **Tailwind cannot see dynamic class strings** built in PHP/JS.
+      If a class is composed at runtime (e.g. `class="btn btn-<?= $type ?>"`), add it to
+      `safelist` in `tailwind.config.js`.
+- [ ] Keep PHP logic, routes, permission checks and AJAX payloads **byte-identical**.
+      This migration changes markup only (until Part 3).
+- [ ] **Commit after each module**, not at the end:
+      `git add -A && git commit -m "Migrate <module> views to Tailwind"`
+- [ ] Verify each page at desktop **and** mobile width (sidebar collapses below 1024px).
+- [ ] Preserve every `id` (`#manageTable`, `#messages`, `#brandNav`…) — the JS depends on them.
+
+### Useful commands
+
+```bash
+npm install              # once
+npm run watch:css        # rebuild on change (use while editing views)
+npm run build:css        # final production build
+git push origin main
+```
+
+---
+
+## 2. Class mapping cheat sheet (apply to every view)
+
+| Legacy markup | Tailwind replacement |
+|---|---|
+| `<div class="content-wrapper">` | keep (component class already defined) |
+| `<section class="content-header">` + `<h1>Manage<small>Brands</small></h1>` + breadcrumb | keep, or simplify to `flex items-center justify-between` title + action slot |
+| `<section class="content">` | keep (`px-4 sm:px-6 lg:px-8 pb-10`) |
+| `<div class="row"><div class="col-md-12">` | `<div class="grid grid-cols-12 gap-5"><div class="col-span-12">` |
+| `.col-md-6` | `col-span-12 md:col-span-6` |
+| `<div class="box">` | `<div class="mb-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">` |
+| `.box-header > .box-title` | `flex items-center justify-between border-b border-slate-100 px-5 py-4` + `text-base font-bold text-slate-800` |
+| `.box-body` | `p-5` |
+| `.btn .btn-primary` | `inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:-translate-y-0.5` |
+| `.btn .btn-default` | `rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50` |
+| `.btn .btn-danger` | rose-gradient button |
+| `.alert .alert-success` | `flex items-start justify-between gap-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 ring-1 ring-emerald-200` |
+| `.alert .alert-error` / `alert-warning` | rose / amber variant of the same |
+| `<div class="form-group">` + `<label>` | `mb-4` (or `space-y-4` on container) + `mb-1.5 block text-sm font-semibold text-slate-700` |
+| `.form-control` | `block w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm shadow-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10` |
+| `.table.table-bordered.table-striped` | `w-full text-sm` + `thead` cells `bg-slate-50 px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500` + rows `border-b border-slate-100 hover:bg-slate-50/60` |
+| `.help-block` / `.text-danger` | `mt-1 block text-xs text-rose-600` |
+| `.close` (× button in alerts/modals) | `text-current/60 hover:text-current focus:outline-none` |
+| `<i class="fa fa-*">` | keep Font Awesome (loaded in `header.php`) |
+| modal `data-toggle="modal" data-target="#x"` | keep **until Phase 3**, then switch to `data-modal-open="#x"` |
+
+> **Shortcut:** the component classes already defined in `tailwind.src.css`
+> (`.box`, `.btn`, `.form-control`, `.table`, `.alert`, `.modal`…) are already modern Tailwind.
+> Converted views may keep those *semantic* classes — what must go is the raw
+> AdminLTE/Bootstrap-era markup patterns (`.content-header` breadcrumb blocks, `.row/.col-*`,
+> `.small-box`, `glyphicon`, inline JS-generated `.alert` strings) and the dead wrappers.
+
+---
+
+## 3. Phase 1 — Shared partials (the multiplier)
+
+Create reusable PHP snippets so 45 views become copy-paste work.
+
+- [ ] `application/views/templates/partials/page_start.php` — content wrapper + page header (title, subtitle, breadcrumb, top-right action slot)
+- [ ] `application/views/templates/partials/page_end.php` — closes wrapper sections
+- [ ] `application/views/templates/partials/card.php` — title + body + optional footer card
+- [ ] `application/views/templates/partials/flash.php` — reads `flashdata('success'|'error')` → Tailwind toast/banner
+- [ ] `application/views/templates/partials/buttons.php` — `btn_primary`, `btn_default`, `btn_danger`, icon-button variants
+- [ ] `application/views/templates/partials/form_field.php` — label + input/select/textarea + help text + error slot
+- [ ] `application/views/templates/partials/empty_state.php` — icon + title + description + CTA
+- [ ] `application/views/templates/partials/pagination.php` — Tailwind pagination (for Phase 5 server-side paging)
+- [ ] Document partial usage (params, examples) at the bottom of this file
+- [ ] Build CSS + smoke-test partials on one page before rolling out
+
+**Partial usage example (target):**
+
+```php
+<?php $this->load->view('templates/partials/page_start', [
+  'page_title' => 'Manage Brands',
+  'breadcrumb' => ['Home' => base_url(), 'Brands' => null],
+  'action' => in_array('createBrand', $user_permission)
+    ? '<button class="btn btn-primary" data-toggle="modal" data-target="#addBrandModal">Add Brand</button>' : '',
+]); ?>
+
+<?php $this->load->view('templates/partials/flash'); ?>
+
+<div class="box">
+  <div class="box-header"><h3 class="box-title">Manage Brands</h3></div>
+  <div class="box-body">
+    <table id="manageTable" class="table">…</table>
+  </div>
+</div>
+
+<?php $this->load->view('templates/partials/page_end'); ?>
+```
+
+---
+
+## 4. Phase 2 — Convert views, module by module (easy → hard)
+
+For every view: markup only, keep all `id`s/PHP/JS intact, rebuild CSS, eyeball desktop + mobile,
+then `git commit`.
+
+### 4a. Simple CRUD (one table + modal pattern) — do `brands` perfectly first, then clone
+- [ ] `brands/index.php`  ← **pattern setter**
+- [ ] `category/index.php`
+- [ ] `stores/index.php`
+- [ ] `banks/index.php`
+- [ ] `attributes/index.php`
+- [ ] `attributes/addvalue.php`
+- [ ] `sms/index.php`
+- [ ] **Commit:** `Migrate simple CRUD module views to Tailwind`
+
+### 4b. Users & access control
+- [ ] `users/index.php`
+- [ ] `users/create.php`
+- [ ] `users/edit.php`
+- [ ] `users/delete.php`
+- [ ] `users/profile.php`
+- [ ] `users/setting.php`
+- [ ] `groups/index.php`
+- [ ] `groups/create.php`
+- [ ] `groups/edit.php`
+- [ ] `groups/delete.php`
+- [ ] **Commit:** `Migrate users & groups views to Tailwind`
+
+### 4c. Customers
+- [ ] `customers/index.php`
+- [ ] `customers/create.php`
+- [ ] `customers/edit.php`
+- [ ] `customers/delete.php`
+- [ ] `customers/profile.php`
+- [ ] `customers/setting.php`
+- [ ] **Commit:** `Migrate customers views to Tailwind`
+
+### 4d. Products (image upload, attributes, selects)
+- [ ] `products/index.php`
+- [ ] `products/create.php`
+- [ ] `products/edit.php`
+- [ ] **Commit:** `Migrate products views to Tailwind`
+
+### 4e. Orders (largest / most complex — schedule the most time)
+- [ ] `orders/index.php`
+- [ ] `orders/create.php`
+- [ ] `orders/edit.php`
+- [ ] `orders/process.php`
+- [ ] `orders/processByDate.php`
+- [ ] `orders/process_edit.php`
+- [ ] `orders/payment.php`
+- [ ] Dead-file decision: `orders/create_1.php`, `index_1.php`, `edit_1.php`, `payment_1.php`
+      (see Part 3 — merge into the main flow and delete, **or** convert if still routed)
+- [ ] **Commit:** `Migrate orders views to Tailwind`
+
+### 4f. Reports & configuration
+- [ ] `reports/index.php`
+- [ ] `reports/sales.php`
+- [ ] `configuration/index.php`
+- [ ] `configuration/partials/company.php`
+- [ ] `configuration/partials/banks.php`
+- [ ] `configuration/partials/printer.php`
+- [ ] `configuration/partials/paper.php`
+- [ ] `company/index.php`
+- [ ] **Commit:** `Migrate reports & configuration views to Tailwind`
+
+### 4g. Finish & shell leftovers
+- [ ] `dashboard.php` — remove remaining legacy classes (currently MIXED)
+- [ ] `errors/html/error_404.php`, `error_500/error_general.php`, `error_db.php`, `error_php.php`, `error_exception.php`
+- [ ] `welcome_message.php` — delete or restyle (CI default, unused)
+- [ ] **Commit:** `Migrate error pages and dashboard cleanup`
+
+### Phase 2 exit criteria
+- [ ] Grep returns zero legacy patterns across `application/views`:
+      ```powershell
+      Select-String -Path application\views\*.php -Pattern 'content-header|breadcrumb|col-md-\d|glyphicon|small-box' -Recurse
+      ```
+- [ ] `npm run build:css` succeeds with no warnings about unused content
+
+---
+
+## 5. Phase 3 — Detach from Bootstrap 3 / plugin skinning
+
+- [ ] **Modals:** replace `data-toggle="modal" data-target` / Bootstrap `.modal()` calls with a
+      vanilla handler in `assets/js/app-ui.js` (`data-modal-open` / `data-modal-close`, ESC + backdrop close).
+      Views to update: every CRUD modal across all modules.
+- [ ] **Alerts:** stop generating `.alert…` HTML strings in inline JS → use a Tailwind toast helper
+      (e.g. `showToast(type, message)` in `app-ui.js`); add a `#toastHost` container in `header.php`.
+- [ ] **DataTables:** drop `dataTables.bootstrap.min.css` + `responsive.bootstrap4.min.css`,
+      add a Tailwind skin block in `tailwind.src.css` (header, hover, pagination, search input, info text).
+- [ ] **Select2:** keep JS, restyle container/ dropdown to match the Tailwind inputs.
+- [ ] **Datepicker / daterangepicker:** keep JS, override calendar styles to Tailwind tokens.
+- [ ] **iCheck checkboxes:** replace with native `accent-indigo-600` checkboxes (verify radio groups).
+- [ ] **Wysihtml5 / fileinput:** confirm still used; restyle or remove if unused.
+- [ ] **Grid:** after all views stop using `.row/.col-*`, delete the grid compat block.
+- [ ] **Commit:** `Detach UI from Bootstrap 3 runtime`
+
+---
+
+## 6. Phase 4 — Cleanup & final QA
+
+- [ ] Remove unused `<link>` / `<script>` tags from `templates/header.php`
+      (AdminLTE remnants, Morris, jVectorMap, Knob, Sparkline — only if the dashboard no longer uses them)
+- [ ] Remove `bower_components/bootstrap/dist/css/bootstrap.min.css` **only after** zero views/plugins need it
+      (keep Bootstrap JS only if modal/tab behaviour is still delegated to it — ideally not)
+- [ ] **Delete the compat layer** from `tailwind.src.css` section by section; after each deletion,
+      re-check a sample of every page type. Nothing should change visually.
+- [ ] Remove `safelist` entries that are no longer needed (keep DataTables/plugin ones that are)
+- [ ] Prune unused files: `welcome_message.php`, stale `_1` views, `documentation.zip`, `vvvvvvvvv.zip`,
+      `ERP_qubeteck.zip`, `__MACOSX/` (add to `.gitignore` rather than deleting if you want backups)
+- [ ] Final `npm run build:css` (minified) — confirm `assets/css/tailwind.css` size is reasonable
+- [ ] Full visual QA pass: login → dashboard → each module → print receipt → logout
+- [ ] Mobile QA (375px / 768px) and tablet QA (1024px)
+- [ ] Accessibility pass: focus rings, contrast, labels, `aria-*` on modals, keyboard nav
+- [ ] Lighthouse / page-weight check: page should be much lighter than the AdminLTE baseline
+- [ ] Update `README.md` with the new UI/build instructions
+- [ ] **Commit + push:** `Finish Tailwind migration, remove Bootstrap compat layer`
+
+---
+
+## 7. Part 3 — Functionality upgrade (simplified + complete)
+
+Run alongside/after the UI work. Each item = its own commit.
+
+### Simplify (remove / merge)
+- [ ] Merge duplicate order flow: `orders/create_1`, `index_1`, `edit_1`, `payment_1` + controller
+      twins (`create1`, `update1`, `payment1`, `fetchOrdersData1`) → single flow with an
+      "Organization order" toggle; delete dead files afterwards
+- [ ] One confirmation-modal pattern instead of `alert()` / `confirm()` popups
+- [ ] Unify flash messages everywhere → auto-dismiss toasts
+- [ ] Standardize page header + action-button placement across all modules
+- [ ] Consolidate duplicated AJAX success/error JS into one shared helper
+      (`assets/js/form-handler.js`) instead of 40 copies of the same block
+
+### Necessary additions
+- [ ] **Server-side pagination + search** on list pages (stop loading whole tables into DataTables)
+      — use the `pagination.php` partial + `Model_*::fetch_with_limit()`
+- [ ] **Consistent validation:** CI `form_validation` errors rendered inline under each field
+      (all CRUD create/edit forms)
+- [ ] **Security audit:** verify *every* AJAX endpoint checks session + permission
+      (`fetch*Data`, `create`, `update`, `remove`, `verify_telebirr`, `send_test_sms`)
+      — add `if (!$this->session->userdata('user_id')) die(json_encode([...]))` guards where missing
+- [ ] **CSRF protection** enabled for state-changing POSTs (`$config['csrf_protection']`)
+- [ ] **Empty states** for every table (icon + message + CTA)
+- [ ] **Loading skeletons** while DataTables fetches
+- [ ] **Dashboard KPIs:** today's orders · pending processing · monthly revenue · low-stock products
+- [ ] **Mobile responsiveness** of the whole shell (top bar + slide-in sidebar + touch targets)
+- [ ] **404 / 500 pages** in the new style
+- [ ] **Upload security:** restrict MIME types + max size for product images; block PHP payloads
+- [ ] **i18n wiring** for Amharic / Tigrinya / Afaan Oromo / Somali / Harari labels already present in the nav
+- [ ] **Audit log** (who created/updated/deleted what) — optional but recommended for an ERP
+- [ ] **Backup/export:** CSV export buttons on key list pages (DataTables Buttons is already bundled)
+
+---
+
+## 8. Definition of done
+
+- [ ] 0 legacy AdminLTE/Bootstrap markup patterns in `application/views`
+- [ ] `tailwind.src.css` contains **no** Bootstrap/AdminLTE compat layer
+- [ ] `bootstrap.min.css` (skin) no longer loaded; only what plugins genuinely need remains
+- [ ] `npm run build:css` is the single styling build step
+- [ ] All modules pass desktop + mobile visual QA
+- [ ] All Part 3 "necessary additions" shipped
+- [ ] `README.md` documents the architecture + build commands
+- [ ] Everything pushed to `https://github.com/Bulchaa/stockmngmt.git`
+
+---
+
+## 9. Reference — view inventory (62 files)
+
+**Done (7):** `templates/header.php` · `templates/header_menu.php` · `templates/side_menubar.php` ·
+`templates/footer.php` · `login.php` · `dashboard.php` *(mixed → needs cleanup)* · `templates/header.php` shell
+
+**Remaining (45 content views):** listed with checkboxes in Phase 2 (§4a–4g).
+
+**Out of scope:** `application/views/errors/cli/*` (CLI only), `welcome_message.php` (CI default).
+
+---
+
+*Last updated: 2026-12-01 — before Phase 1 start.*
