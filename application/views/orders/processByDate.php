@@ -1,24 +1,17 @@
 
 
-<!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
-  <!-- Content Header (Page header) -->
-  <section class="content-header">
-    <h1>
-      Manage
-      <small>Orders Process</small>
-    </h1>
-    <ol class="breadcrumb">
-      <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-      <li class="active">Orders Process</li>
-    </ol>
-  </section>
-
-  <!-- Main content -->
-  <section class="content">
-    <!-- Small boxes (Stat box) -->
-    <div class="row">
-      <div class="col-md-12 col-xs-12">
+<?php
+$this->load->view('templates/partials/page_start', array(
+  'pt_eyebrow'     => 'Operations',
+  'pt_title'       => 'Orders',
+  'pt_small'       => 'Process',
+  'pt_description' => 'Track orders from receipt to delivery.',
+  'pt_breadcrumb'  => array(
+    'Home'           => base_url('dashboard'),
+    'Orders Process' => NULL,
+  ),
+));
+?>
   <div class="box">
            <div class="box-header">
             <div class="row">
@@ -51,28 +44,13 @@
                 
               </form>
             </div></div></div>
-        <div id="messages"></div>
 
-        <?php if($this->session->flashdata('success')): ?>
-          <div class="alert alert-success alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('success'); ?>
-          </div>
-        <?php elseif($this->session->flashdata('error')): ?>
-          <div class="alert alert-error alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('error'); ?>
-          </div>
-        <?php endif; ?>
-
-       
-
-        <div class="box">
-          <div class="box-header">
-            <h3 class="box-title">Manage Process Orders</h3>
-          </div>
-          <!-- /.box-header -->
-          <div class="box-body">
+<div class="box">
+  <?php $this->load->view('templates/partials/card_head', array(
+    'ct_title'    => 'Manage Process Orders',
+    'ct_subtitle' => 'Use the quick buttons to move an order through processing',
+  )); ?>
+  <div class="box-body">
             <table id="manageTable" class="table table-bordered table-striped">
               <thead>
               <tr>
@@ -91,20 +69,12 @@
               </thead>
 
             </table>
-          </div>
-          <!-- /.box-body -->
-        </div>
-        <!-- /.box -->
-      </div>
-      <!-- col-md-12 -->
     </div>
-    <!-- /.row -->
-    
+    <!-- /.box-body -->
+  </div>
+  <!-- /.box -->
 
-  </section>
-  <!-- /.content -->
-</div>
-<!-- /.content-wrapper -->
+<?php $this->load->view('templates/partials/page_end'); ?>
 
 <?php if(in_array('deleteOrder', $user_permission)): ?>
 <!-- remove brand modal -->
@@ -174,7 +144,7 @@ function removeFunc(id)
           if(response.success === true) {
             $("#messages").html('<div class="alert alert-success alert-dismissible" role="alert">'+
               '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-              '<strong> <span class="glyphicon glyphicon-ok-sign"></span> </strong>'+response.messages+
+              '<strong> <span class="fa fa-check-circle"></span> </strong>'+response.messages+
             '</div>');
 
             // hide the modal
@@ -184,7 +154,7 @@ function removeFunc(id)
 
             $("#messages").html('<div class="alert alert-warning alert-dismissible" role="alert">'+
               '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-              '<strong> <span class="glyphicon glyphicon-exclamation-sign"></span> </strong>'+response.messages+
+              '<strong> <span class="fa fa-exclamation-circle"></span> </strong>'+response.messages+
             '</div>'); 
           }
         }

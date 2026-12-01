@@ -1,49 +1,35 @@
 
 
-<!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
-  <!-- Content Header (Page header) -->
-  <section class="content-header">
-    <h1>
-      Manage
-      <small>Orders</small>
-    </h1>
-    <ol class="breadcrumb">
-      <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-      <li class="active">Orders</li>
-    </ol>
-  </section>
+<?php
+$this->load->view('templates/partials/page_start', array(
+  'pt_eyebrow'     => 'Operations',
+  'pt_title'       => 'Orders',
+  'pt_small'       => 'Payment',
+  'pt_description' => 'Record a payment against this organization order.',
+  'pt_breadcrumb'  => array(
+    'Home'                => base_url('dashboard'),
+    'Organization Orders' => base_url('orders/in'),
+    'Payment'             => NULL,
+  ),
+  'pt_action'      => '<a href="' . base_url('orders/in') . '" class="btn btn-default"><i class="fa fa-arrow-left"></i> Back to list</a>',
+));
+?>
 
-  <!-- Main content -->
-  <section class="content">
-    <!-- Small boxes (Stat box) -->
-    <div class="row">
-      <div class="col-md-12 col-xs-12">
-
-        <div id="messages"></div>
-
-        <?php if($this->session->flashdata('success')): ?>
-          <div class="alert alert-success alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('success'); ?>
-          </div>
-        <?php elseif($this->session->flashdata('error')): ?>
-          <div class="alert alert-error alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('error'); ?>
-          </div>
-        <?php endif; ?>
-
-
-        <div class="box">
-          <div class="box-header">
-            <h3 class="box-title">Edit Order</h3>
-          </div>
-          <!-- /.box-header -->
-          <form role="form" action="<?php base_url('orders/payment1') ?>" method="post" class="form-horizontal">
+<div class="box">
+  <?php $this->load->view('templates/partials/card_head', array(
+    'ct_title'    => 'Add Payments',
+    'ct_subtitle' => 'Enter the amount paid and choose the payment method',
+  )); ?>
+  <form role="form" action="<?php echo base_url('orders/payment1/'.(isset($order_data['order']['id']) ? (int) $order_data['order']['id'] : '')) ?>" method="post" class="form-horizontal">
               <div class="box-body">
 
-                <?php echo validation_errors(); ?>
+                <?php if (validation_errors()): ?>
+                  <div class="alert alert-error alert-dismissible" role="alert">
+                    <i class="fa fa-exclamation-circle mt-0.5"></i>
+                    <div class="flex-1 space-y-1"><?php echo validation_errors('<p class="text-sm font-medium text-rose-700">', '</p>'); ?></div>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>
+                  </div>
+                <?php endif; ?>
 
                 <div class="form-group">
                   <label for="date" class="col-sm-12 control-label">Date: <?php echo date('Y-m-d') ?></label>
@@ -53,7 +39,18 @@
                 </div>
 
                 <div class="col-md-5 col-xs-12 pull pull-left">
-<?php $users_data = $this->model_customers->getCustomerData($order_data['order']['customer_name']); ?>
+<?php
+$users_data = $this->model_customers->getCustomerData($order_data['order']['customer_name']);
+if (!is_array($users_data)) {
+    // customer_name holds a customer id; if that customer was removed the
+    // lookup finds nothing — fall back to the order's own fields
+    $users_data = array(
+        'username' => isset($order_data['order']['customer_name']) ? $order_data['order']['customer_name'] : '',
+        'oname'    => '',
+        'phone'    => isset($order_data['order']['customer_phone']) ? $order_data['order']['customer_phone'] : '',
+    );
+}
+?>
                   <div class="form-group">
                     <label for="gross_amount" class="col-sm-5 control-label" style="text-align:left;">Customer Name</label>
                     <div class="col-sm-7">
@@ -300,20 +297,11 @@
                 </div>
               </div>
 
-            </form>
-          <!-- /.box-body -->
-        </div>
-        <!-- /.box -->
-      </div>
-      <!-- col-md-12 -->
-    </div>
-    <!-- /.row -->
-    
+  </form>
+  </div>
+  <!-- /.box -->
 
-  </section>
-  <!-- /.content -->
-</div>
-<!-- /.content-wrapper -->
+<?php $this->load->view('templates/partials/page_end'); ?>
 
 <script type="text/javascript">
   var base_url = "<?php echo base_url(); ?>";

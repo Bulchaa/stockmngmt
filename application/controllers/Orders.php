@@ -597,6 +597,10 @@ public function process_update($id)
 
         	$result = array();
         	$orders_data = $this->model_orders->getOrdersDataProcess($id);
+        	if(!$orders_data) {
+        		$this->session->set_flashdata('error', 'Order not found');
+        		redirect('orders/process/', 'refresh');
+        	}
 
     		$result['order'] = $orders_data;
     		$orders_item = $this->model_orders->getOrdersItemData($orders_data['id']);
@@ -688,6 +692,10 @@ $this->data['payment'] = $this->model_orders->getPaymentData();
 
         	$result = array();
         	$orders_data = $this->model_orders->getOrdersData($id);
+        	if(!$orders_data) {
+        		$this->session->set_flashdata('error', 'Order not found');
+        		redirect('orders/', 'refresh');
+        	}
 
     		$result['order'] = $orders_data;
     		$orders_item = $this->model_orders->getOrdersItemData($orders_data['id']);
@@ -741,6 +749,10 @@ public function update1($id)
 
         	$result = array();
         	$orders_data = $this->model_orders->getOrdersData1($id);
+        	if(!$orders_data) {
+        		$this->session->set_flashdata('error', 'Order not found');
+        		redirect('orders/in', 'refresh');
+        	}
 
     		$result['order'] = $orders_data;
     		$orders_item = $this->model_orders->getOrdersItemData($orders_data['id']);
@@ -804,6 +816,10 @@ public function update1($id)
 
         	$result = array();
         	$orders_data = $this->model_orders->getOrdersData($id);
+        	if(!$orders_data) {
+        		$this->session->set_flashdata('error', 'Order not found');
+        		redirect('orders/', 'refresh');
+        	}
 
     		$result['order'] = $orders_data;
     		$orders_item = $this->model_orders->getOrdersItemData($orders_data['id']);
@@ -869,6 +885,10 @@ public function update1($id)
 
         	$result = array();
         	$orders_data = $this->model_orders->getOrdersData1($id);
+        	if(!$orders_data) {
+        		$this->session->set_flashdata('error', 'Order not found');
+        		redirect('orders/in', 'refresh');
+        	}
 
     		$result['order'] = $orders_data;
     		$orders_item = $this->model_orders->getOrdersItemData($orders_data['id']);

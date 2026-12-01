@@ -247,17 +247,68 @@ Full 30-page regression crawl → **29 clean** (only `reports/sales` remains —
 - [ ] `products/{create,edit}.php` use `$_FILES['product_image']['size']` without
       `isset()` — PHP notice when no file is chosen → guard in **Part 3**
 
-### 4e. Orders (largest / most complex — schedule the most time)
-- [ ] `orders/index.php`
-- [ ] `orders/create.php`
-- [ ] `orders/edit.php`
-- [ ] `orders/process.php`
-- [ ] `orders/processByDate.php`
-- [ ] `orders/process_edit.php`
-- [ ] `orders/payment.php`
-- [ ] Dead-file decision: `orders/create_1.php`, `index_1.php`, `edit_1.php`, `payment_1.php`
-      (see Part 3 — merge into the main flow and delete, **or** convert if still routed)
-- [ ] **Commit:** `Migrate orders views to Tailwind`
+### 4e. Orders (largest / most complex) ✅ DONE — all 11 converted & verified
+- [x] **Structure note:** all four `*_1` files are **LIVE**, not dead — `Orders::in()` renders
+      `index_1`, `create1()` → `create_1`, `update1()` → `edit_1`, `payment1()` → `payment_1`,
+      and the side menu links `orders/create1` ("Add Organization Order") and `orders/in`
+      ("Organization Orders"). All 11 views were converted.
+- [x] `orders/index.php` + `orders/index_1.php` (part mode; AJAX DataTable `#manageTable`,
+      remove modal + `removeFunc()` kept byte-identical; Add buttons moved into `pt_action`)
+- [x] `orders/create.php` / `create_1.php` (form mode; fileinput + row/total JS untouched)
+- [x] `orders/edit.php` / `edit_1.php` (form mode)
+- [x] `orders/payment.php` / `payment_1.php` (form mode)
+- [x] `orders/process_edit.php` (form mode)
+- [x] `orders/process.php` / `processByDate.php` (**custom splice** — the date-filter box in the
+      card header is preserved verbatim between `page_start` and the table card; flash +
+      `#messages` now come from `page_start`)
+- [x] **Bug fix — broken form actions** (all had `<?php base_url(...) ?>` with **no `echo`**,
+      i.e. silently empty; worked only because an empty action posts to the current URL):
+      `create` → `orders/create`, `create_1` → `orders/create1`,
+      `edit` → `orders/update/<id>` (was `orders/create`!), `edit_1` → `orders/update1/<id>`
+      (was `orders/create`!), `payment` → `orders/payment/<id>`, `payment_1` → `orders/payment1/<id>`,
+      `process_edit` → `orders/process_update/<id>` — all with explicit ids
+- [x] **Bug fix — `orders/process2` 404:** the process page's "Filter By Date" form posted to
+      `orders/process2`, which does not exist. Action now → `orders/process`.
+      (Filter is still **cosmetic** — see pre-existing list below.)
+- [x] **Bug fix — 500/warnings on missing order:** `update`, `update1`, `payment`, `payment1`,
+      `process_update` rendered with `null` order data for nonexistent/mismatched ids
+      (23 PHP warnings). Added null guards (flash + redirect) like the Products fix.
+      `orders/update/999` now redirects instead of rendering a broken page.
+- [x] **Bug fix — customer lookup on `process_edit`:** `getCustomerData($order_data['order']
+      ['customer_name'])` — regular orders store the customer **name** (free-text input) but the
+      model looks up by **id**, so it returned null → 3 inline warnings + empty fields. Added a
+      fallback to the order's own `customer_name`/`customer_phone`. Same guard applied to
+      `edit_1`/`payment_1` (org orders store an id, but the same crash happens if the customer
+      row was deleted).
+- [x] **Bug fix — copy-paste nav/links/titles:** `payment.php` highlighted `#manageOOrdersNav`
+      (org list) → `#manageOrdersNav`; `index_1` "Add Order" button linked to the regular
+      `orders/create` → `orders/create1`; `payment_1` card title "Edit Order" → "Add Payments";
+      `create_1` card title → "Add Organization Order"
+- [x] All 7 form views: styled `validation_errors()`; `glyphicon-*` → `fa fa-*` (14 occurrences
+      across 7 files: `ok-sign`, `exclamation-sign`, `tag`)
+- [x] **Commit:** `Migrate orders views to Tailwind`
+
+**Verification:** 10 reachable order pages (real ids: regular `20`, org `21`) + 3 AJAX endpoints
+(`fetchOrdersData`, `fetchOrdersData1`, `fetchOrdersProcess` → all valid JSON) + 4 POST
+validation checks (styled errors + correct action) + missing-id redirect → **all 20 checks
+passed**; every file `php -l` clean with div/form/section delta 0.
+Full regression crawl → **41 of 42 clean** (only `reports/sales` remains — known 4f item).
+
+**Pre-existing issues discovered in 4e (NOT caused by the migration):**
+- [ ] **Date filter is cosmetic:** `orders/process` now accepts the POST (no more 404) and the
+      selected dates stick in the inputs, but the table loads via AJAX `fetchOrdersProcess`
+      which **ignores dates**; `Model_orders::getOrdersProcessByDate()` exists but is never
+      called by any controller → **wire the filter in Part 3**
+- [ ] `orders/processByDate.php` is a **dead view** (no controller method renders it; only
+      `process()` renders `orders/process`) and it references a nonexistent AJAX endpoint
+      `orders/fetchOrdersProcessbyDate` → **dead-file decision in Part 3** (convert-and-wire,
+      or delete)
+- [ ] `sales.php:185` uses the same `getCustomerData(customer_name)` lookup pattern → **4f**
+- [ ] `Model_customers::delete()` still deletes from the `users` table (see 4c) — affects the
+      customer lookup above → **Part 3**
+- [ ] `Orders::process_update()` success/error redirects to `orders/process/<id>`, but
+      `process()` takes no argument (extra segment is ignored) — harmless redirect to the list →
+      cosmetic cleanup in **Part 3**
 
 ### 4f. Reports & configuration
 - [ ] `reports/index.php`
