@@ -1,71 +1,41 @@
-<!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
-  <!-- Content Header (Page header) -->
-  <section class="content-header">
-    <h1>
-      Manage
-      <small>SMS Log</small>
-    </h1>
-    <ol class="breadcrumb">
-      <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-      <li class="active">SMS Log</li>
-    </ol>
-  </section>
+<?php
+$this->load->view('templates/partials/page_start', array(
+  'pt_eyebrow'     => 'Messaging',
+  'pt_title'       => 'SMS Log',
+  'pt_small'       => 'History',
+  'pt_description' => 'Every SMS the system sent, with its delivery status and timestamp.',
+  'pt_breadcrumb'  => array(
+    'Home'     => base_url('dashboard'),
+    'SMS Log'  => NULL,
+  ),
+));
+?>
 
-  <!-- Main content -->
-  <section class="content">
-    <!-- Small boxes (Stat box) -->
-    <div class="row">
-      <div class="col-md-12 col-xs-12">
+<div class="box">
+  <?php $this->load->view('templates/partials/card_head', array(
+    'ct_title'    => 'SMS history',
+    'ct_subtitle' => 'Filter by phone number, bill number or status',
+    'ct_action'   => '<span class="hidden items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-500 ring-1 ring-slate-200 sm:inline-flex"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Live data</span>',
+  )); ?>
+  <div class="box-body">
+    <table id="manageTable" class="table table-bordered table-striped">
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Bill No</th>
+        <th>Phone</th>
+        <th>SMS Type</th>
+        <th>Message</th>
+        <th>Status</th>
+        <th>Date Time</th>
+      </tr>
+      </thead>
 
-        <div id="messages"></div>
-
-        <?php if($this->session->flashdata('success')): ?>
-          <div class="alert alert-success alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('success'); ?>
-          </div>
-        <?php elseif($this->session->flashdata('error')): ?>
-          <div class="alert alert-error alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('error'); ?>
-          </div>
-        <?php endif; ?>
-
-        <div class="box">
-          <div class="box-header">
-            <h3 class="box-title">SMS History</h3>
-          </div>
-          <!-- /.box-header -->
-          <div class="box-body">
-            <table id="manageTable" class="table table-bordered table-striped">
-              <thead>
-              <tr>
-                <th>ID</th>
-                <th>Bill No</th>
-                <th>Phone</th>
-                <th>SMS Type</th>
-                <th>Message</th>
-                <th>Status</th>
-                <th>Date Time</th>
-              </tr>
-              </thead>
-
-            </table>
-          </div>
-          <!-- /.box-body -->
-        </div>
-        <!-- /.box -->
-      </div>
-      <!-- col-md-12 -->
-    </div>
-    <!-- /.row -->
-
-
-  </section>
-  <!-- /.content -->
+    </table>
+  </div>
 </div>
-<!-- /.content-wrapper -->
+
+<?php $this->load->view('templates/partials/page_end'); ?>
 
 <script type="text/javascript">
 var manageTable;

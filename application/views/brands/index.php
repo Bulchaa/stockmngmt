@@ -1,84 +1,54 @@
+<?php
+$can_create = in_array('createBrand', $user_permission);
+$can_update = in_array('updateBrand', $user_permission);
+$can_delete = in_array('deleteBrand', $user_permission);
 
+$this->load->view('templates/partials/page_start', array(
+	'pt_eyebrow'     => 'Catalogue',
+	'pt_title'       => 'Brands',
+	'pt_small'       => 'Manage',
+	'pt_description' => 'Brand records used to group and filter your print products across every store.',
+	'pt_breadcrumb'  => array(
+		'Home'   => base_url('dashboard'),
+		'Brands' => NULL,
+	),
+	'pt_action'      => $can_create
+		? '<button class="btn btn-primary" data-toggle="modal" data-target="#addBrandModal"><i class="fa fa-plus"></i> Add Brand</button>'
+		: '',
+));
+?>
 
-<!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
-  <!-- Content Header (Page header) -->
-  <section class="content-header">
-    <h1>
-      Manage
-      <small>Brands</small>
-    </h1>
-    <ol class="breadcrumb">
-      <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-      <li class="active">Brands</li>
-    </ol>
-  </section>
+<div class="box">
+	<?php $this->load->view('templates/partials/card_head', array(
+		'ct_title'    => 'All brands',
+		'ct_subtitle' => 'Search, edit or remove brand records',
+		'ct_action'   => '<span class="hidden items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-500 ring-1 ring-slate-200 sm:inline-flex"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Live data</span>',
+	)); ?>
+	<div class="box-body">
+		<table id="manageTable" class="table table-bordered table-striped">
+			<thead>
+			<tr>
+				<th>Brand Name</th>
+				<th>Status</th>
+				<?php if($can_update || $can_delete): ?>
+					<th class="text-right">Action</th>
+				<?php endif; ?>
+			</tr>
+			</thead>
 
-  <!-- Main content -->
-  <section class="content">
-    <!-- Small boxes (Stat box) -->
-    <div class="row">
-      <div class="col-md-12 col-xs-12">
-
-        <div id="messages"></div>
-
-        <?php if($this->session->flashdata('success')): ?>
-          <div class="alert alert-success alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('success'); ?>
-          </div>
-        <?php elseif($this->session->flashdata('error')): ?>
-          <div class="alert alert-error alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('error'); ?>
-          </div>
-        <?php endif; ?>
-
-        <?php if(in_array('createBrand', $user_permission)): ?>
-          <button class="btn btn-primary" data-toggle="modal" data-target="#addBrandModal">Add Brand</button>
-          <br /> <br />
-        <?php endif; ?>
-
-        <div class="box">
-          <div class="box-header">
-            <h3 class="box-title">Manage Brands</h3>
-          </div>
-          <!-- /.box-header -->
-          <div class="box-body">
-            <table id="manageTable" class="table table-bordered table-striped">
-              <thead>
-              <tr>
-                <th>Brand Name</th>
-                <th>Status</th>
-                <?php if(in_array('updateBrand', $user_permission) || in_array('deleteBrand', $user_permission)): ?>
-                  <th>Action</th>
-                <?php endif; ?>
-              </tr>
-              </thead>
-
-            </table>
-          </div>
-          <!-- /.box-body -->
-        </div>
-        <!-- /.box -->
-      </div>
-      <!-- col-md-12 -->
-    </div>
-    <!-- /.row -->
-    
-
-  </section>
-  <!-- /.content -->
+		</table>
+	</div>
 </div>
-<!-- /.content-wrapper -->
 
-<?php if(in_array('createBrand', $user_permission)): ?>
+<?php $this->load->view('templates/partials/page_end'); ?>
+
+<?php if($can_create): ?>
 <!-- create brand modal -->
 <div class="modal fade" tabindex="-1" role="dialog" id="addBrandModal">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
         <h4 class="modal-title">Add Brand</h4>
       </div>
 
@@ -112,13 +82,13 @@
 </div><!-- /.modal -->
 <?php endif; ?>
 
-<?php if(in_array('updateBrand', $user_permission)): ?>
+<?php if($can_update): ?>
 <!-- edit brand modal -->
 <div class="modal fade" tabindex="-1" role="dialog" id="editBrandModal">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
         <h4 class="modal-title">Edit Brand</h4>
       </div>
 
@@ -153,23 +123,26 @@
 </div><!-- /.modal -->
 <?php endif; ?>
 
-<?php if(in_array('deleteBrand', $user_permission)): ?>
+<?php if($can_delete): ?>
 <!-- remove brand modal -->
 <div class="modal fade" tabindex="-1" role="dialog" id="removeBrandModal">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
         <h4 class="modal-title">Remove Brand</h4>
       </div>
 
       <form role="form" action="<?php echo base_url('brands/remove') ?>" method="post" id="removeBrandForm">
         <div class="modal-body">
-          <p>Do you really want to remove?</p>
+          <div class="flex items-start gap-3 rounded-xl bg-rose-50 px-4 py-3 ring-1 ring-rose-200">
+            <i class="fa fa-exclamation-triangle mt-0.5 text-rose-500"></i>
+            <p class="text-sm font-medium text-rose-700">Do you really want to remove this brand? This action cannot be undone.</p>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-          <button type="submit" class="btn btn-primary">Save changes</button>
+          <button type="submit" class="btn btn-danger"><i class="fa fa-trash"></i> Remove</button>
         </div>
       </form>
 
@@ -212,8 +185,8 @@ $(document).ready(function() {
 
         if(response.success === true) {
           $("#messages").html('<div class="alert alert-success alert-dismissible" role="alert">'+
-            '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-            '<strong> <span class="glyphicon glyphicon-ok-sign"></span> </strong>'+response.messages+
+            '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>'+
+            '<strong> <span class="fa fa-check-circle"></span> </strong>'+response.messages+
           '</div>');
 
 
@@ -240,8 +213,8 @@ $(document).ready(function() {
             });
           } else {
             $("#messages").html('<div class="alert alert-warning alert-dismissible" role="alert">'+
-              '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-              '<strong> <span class="glyphicon glyphicon-exclamation-sign"></span> </strong>'+response.messages+
+              '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>'+
+              '<strong> <span class="fa fa-exclamation-triangle"></span> </strong>'+response.messages+
             '</div>');
           }
         }
@@ -283,8 +256,8 @@ function editBrand(id)
 
             if(response.success === true) {
               $("#messages").html('<div class="alert alert-success alert-dismissible" role="alert">'+
-                '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-                '<strong> <span class="glyphicon glyphicon-ok-sign"></span> </strong>'+response.messages+
+                '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>'+
+                '<strong> <span class="fa fa-check-circle"></span> </strong>'+response.messages+
               '</div>');
 
 
@@ -309,8 +282,8 @@ function editBrand(id)
                 });
               } else {
                 $("#messages").html('<div class="alert alert-warning alert-dismissible" role="alert">'+
-                  '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-                  '<strong> <span class="glyphicon glyphicon-exclamation-sign"></span> </strong>'+response.messages+
+                  '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>'+
+                  '<strong> <span class="fa fa-exclamation-triangle"></span> </strong>'+response.messages+
                 '</div>');
               }
             }
@@ -345,8 +318,8 @@ function removeBrand(id)
 
           if(response.success === true) {
             $("#messages").html('<div class="alert alert-success alert-dismissible" role="alert">'+
-              '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-              '<strong> <span class="glyphicon glyphicon-ok-sign"></span> </strong>'+response.messages+
+              '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>'+
+              '<strong> <span class="fa fa-check-circle"></span> </strong>'+response.messages+
             '</div>');
 
             // hide the modal
@@ -355,8 +328,8 @@ function removeBrand(id)
           } else {
 
             $("#messages").html('<div class="alert alert-warning alert-dismissible" role="alert">'+
-              '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-              '<strong> <span class="glyphicon glyphicon-exclamation-sign"></span> </strong>'+response.messages+
+              '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>'+
+              '<strong> <span class="fa fa-exclamation-triangle"></span> </strong>'+response.messages+
             '</div>'); 
           }
         }

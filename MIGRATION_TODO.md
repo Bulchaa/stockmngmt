@@ -85,20 +85,21 @@ git push origin main
 
 ---
 
-## 3. Phase 1 — Shared partials (the multiplier)
+## 3. Phase 1 — Shared partials (the multiplier) ✅ DONE
 
-Create reusable PHP snippets so 45 views become copy-paste work.
+Created in `application/views/templates/partials/` (all `php -l` clean):
 
-- [ ] `application/views/templates/partials/page_start.php` — content wrapper + page header (title, subtitle, breadcrumb, top-right action slot)
-- [ ] `application/views/templates/partials/page_end.php` — closes wrapper sections
-- [ ] `application/views/templates/partials/card.php` — title + body + optional footer card
-- [ ] `application/views/templates/partials/flash.php` — reads `flashdata('success'|'error')` → Tailwind toast/banner
-- [ ] `application/views/templates/partials/buttons.php` — `btn_primary`, `btn_default`, `btn_danger`, icon-button variants
-- [ ] `application/views/templates/partials/form_field.php` — label + input/select/textarea + help text + error slot
-- [ ] `application/views/templates/partials/empty_state.php` — icon + title + description + CTA
-- [ ] `application/views/templates/partials/pagination.php` — Tailwind pagination (for Phase 5 server-side paging)
-- [ ] Document partial usage (params, examples) at the bottom of this file
-- [ ] Build CSS + smoke-test partials on one page before rolling out
+- [x] `page_start.php` — content wrapper + page header (eyebrow, title, `<small>`, description, breadcrumb, action slot) + flash + `#messages` AJAX slot
+- [x] `page_end.php` — closes the content wrapper
+- [x] `flash.php` — flashdata success/error/warning/info → Tailwind alerts (auto-faded by footer JS)
+- [x] `card_head.php` — card title + subtitle + optional count badge + right-side action
+- [x] `form_field.php` — label + input/select/textarea + help + error, driven by one `$ff` config array
+- [x] `empty_state.php` — icon + title + text + CTA for empty tables
+- [x] `pagination.php` — wraps CI3 `create_links()` output
+- [x] ~~`buttons.php`~~ → covered by the existing `.btn .btn-primary/.btn-default/.btn-danger` component classes
+- [x] Usage documented in each partial's docblock
+
+**Verified:** all 62 views pass `php -l`; pages render 200 with no PHP warnings/notices.
 
 **Partial usage example (target):**
 
@@ -129,15 +130,24 @@ Create reusable PHP snippets so 45 views become copy-paste work.
 For every view: markup only, keep all `id`s/PHP/JS intact, rebuild CSS, eyeball desktop + mobile,
 then `git commit`.
 
-### 4a. Simple CRUD (one table + modal pattern) — do `brands` perfectly first, then clone
-- [ ] `brands/index.php`  ← **pattern setter**
-- [ ] `category/index.php`
-- [ ] `stores/index.php`
-- [ ] `banks/index.php`
-- [ ] `attributes/index.php`
-- [ ] `attributes/addvalue.php`
-- [ ] `sms/index.php`
-- [ ] **Commit:** `Migrate simple CRUD module views to Tailwind`
+### 4a. Simple CRUD (one table + modal pattern) ✅ DONE — all converted & verified
+- [x] `brands/index.php`  ← **pattern setter** (partial-based head + card + page_end)
+- [x] `category/index.php`
+- [x] `stores/index.php`
+- [x] `banks/index.php`
+- [x] `attributes/index.php`
+- [x] `attributes/addvalue.php` (+ null-safe guards on `$attribute_data`)
+- [x] `sms/index.php`
+- [x] **Commit:** `Migrate simple CRUD module views to Tailwind`
+
+**Conversion recipe used (apply to all remaining views):**
+1. Replace the `<div class="content-wrapper">…breadcrumb…` block with `$this->load->view('templates/partials/page_start', …)`
+2. Delete the inline flashdata blocks (the partial renders them)
+3. Delete `.row` / `.col-md-12` wrappers and the `#messages` div (the partial renders them)
+4. Move the "Add …" button into `pt_action` (page header, right side)
+5. Add `$this->load->view('templates/partials/card_head', …)` inside the `.box`
+6. Close with `$this->load->view('templates/partials/page_end');`
+7. Leave modals + JS **untouched** (only swap `glyphicon-*` icons for `fa fa-*`)
 
 ### 4b. Users & access control
 - [ ] `users/index.php`

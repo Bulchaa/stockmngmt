@@ -1,83 +1,55 @@
 
 
-<!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
-  <!-- Content Header (Page header) -->
-  <section class="content-header">
-    <h1>
-      Manage Attributes
-      <small>Value</small>
-    </h1>
-    <ol class="breadcrumb">
-      <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-      <li class="active"><a href="<?php echo base_url('attributes/') ?>">Attributes</a></li>
-      <li class="active">Attributes Value</li>
-    </ol>
-  </section>
+<?php
+$this->load->view('templates/partials/page_start', array(
+  'pt_eyebrow'     => 'Attributes',
+  'pt_title'       => 'Manage Attributes',
+  'pt_small'       => 'Value',
+  'pt_description' => 'The concrete options of this attribute — for example Size: Small, Medium, Large.',
+  'pt_breadcrumb'  => array(
+    'Home'          => base_url('dashboard'),
+    'Attributes'    => base_url('attributes/'),
+    'Attribute Value' => NULL,
+  ),
+  'pt_action'      => '<button class="btn btn-primary" data-toggle="modal" data-target="#addModal"><i class="fa fa-plus"></i> Add Value</button>',
+));
+?>
 
-  <!-- Main content -->
-  <section class="content">
-    <!-- Small boxes (Stat box) -->
-    <div class="row">
-      <div class="col-md-12 col-xs-12">
-
-        <div class="box">
-          <div class="box-body">
-            <h4>Attribute name: <?php echo $attribute_data['name']; ?></h4>
-          </div>
-        </div>
-
-        <div id="messages"></div>
-
-        <?php if($this->session->flashdata('success')): ?>
-          <div class="alert alert-success alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('success'); ?>
-          </div>
-        <?php elseif($this->session->flashdata('error')): ?>
-          <div class="alert alert-error alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('error'); ?>
-          </div>
-        <?php endif; ?>
-
-        <?php //if(in_array('createGroup', $user_permission)): ?>
-          <button class="btn btn-primary" data-toggle="modal" data-target="#addModal">Add Value</button>
-          <br /> <br />
-        <?php //endif; ?>
-
-
-        <div class="box">
-          <div class="box-header">
-            <h3 class="box-title">Manage Attributes Value</h3>
-          </div>
-          <!-- /.box-header -->
-          <div class="box-body">
-            <table id="manageTable" class="table table-bordered table-striped">
-              <thead>
-              <tr>
-                <th>Attribute Value</th>
-                <?php //if(in_array('updateGroup', $user_permission) || in_array('deleteGroup', $user_permission)): ?>
-                  <th>Action</th>
-                <?php //endif; ?>
-              </tr>
-              </thead>
-
-            </table>
-          </div>
-          <!-- /.box-body -->
-        </div>
-        <!-- /.box -->
+<div class="box">
+  <div class="box-body">
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
+        <i class="fa fa-tags"></i>
+      </span>
+      <div class="min-w-0">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Attribute name</p>
+        <p class="truncate text-base font-bold text-slate-800"><?php echo html_escape(isset($attribute_data['name']) ? $attribute_data['name'] : ''); ?></p>
       </div>
-      <!-- col-md-12 -->
+      <span class="ml-auto label label-primary"><?php echo isset($attribute_data['id']) ? (int) $attribute_data['id'] : 0; ?></span>
     </div>
-    <!-- /.row -->
-    
-
-  </section>
-  <!-- /.content -->
+  </div>
 </div>
-<!-- /.content-wrapper -->
+
+<div class="box">
+  <?php $this->load->view('templates/partials/card_head', array(
+    'ct_title'    => 'Attribute values',
+    'ct_subtitle' => 'Search, edit or remove value records',
+    'ct_action'   => '<span class="hidden items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-500 ring-1 ring-slate-200 sm:inline-flex"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Live data</span>',
+  )); ?>
+  <div class="box-body">
+    <table id="manageTable" class="table table-bordered table-striped">
+      <thead>
+      <tr>
+        <th>Attribute Value</th>
+        <th class="text-right">Action</th>
+      </tr>
+      </thead>
+
+    </table>
+  </div>
+</div>
+
+<?php $this->load->view('templates/partials/page_end'); ?>
 
 
 <!-- create brand modal -->
@@ -99,7 +71,7 @@
         </div>
 
         <div class="modal-footer">
-          <input type="hidden" name="attribute_parent_id" id="attribute_parent_id" value="<?php echo $attribute_data['id']; ?>">
+          <input type="hidden" name="attribute_parent_id" id="attribute_parent_id" value="<?php echo isset($attribute_data['id']) ? (int) $attribute_data['id'] : 0; ?>">
           <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
@@ -132,7 +104,7 @@
         </div>
 
         <div class="modal-footer">
-          <input type="hidden" name="attribute_parent_id" id="attribute_parent_id" value="<?php echo $attribute_data['id']; ?>">
+          <input type="hidden" name="attribute_parent_id" id="attribute_parent_id" value="<?php echo isset($attribute_data['id']) ? (int) $attribute_data['id'] : 0; ?>">
           <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
@@ -182,7 +154,7 @@ $(document).ready(function() {
 
   // initialize the datatable 
   manageTable = $('#manageTable').DataTable({
-    'ajax': base_url+'attributes/fetchAttributeValueData/'+<?php echo $attribute_data['id']; ?>,
+    'ajax': base_url+'attributes/fetchAttributeValueData/'+<?php echo isset($attribute_data['id']) ? (int) $attribute_data['id'] : 0; ?>,
     'order': []
   });
 

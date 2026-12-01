@@ -1,76 +1,44 @@
 
 
-<!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
-  <!-- Content Header (Page header) -->
-  <section class="content-header">
-    <h1>
-      Manage
-      <small>Category</small>
-    </h1>
-    <ol class="breadcrumb">
-      <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-      <li class="active">Category</li>
-    </ol>
-  </section>
+<?php
+$this->load->view('templates/partials/page_start', array(
+  'pt_eyebrow'     => 'Catalogue',
+  'pt_title'       => 'Category',
+  'pt_small'       => 'Manage',
+  'pt_description' => 'Categories keep the product catalogue organised and easy to browse.',
+  'pt_breadcrumb'  => array(
+    'Home'     => base_url('dashboard'),
+    'Category' => NULL,
+  ),
+  'pt_action'      => in_array('createCategory', $user_permission)
+    ? '<button class="btn btn-primary" data-toggle="modal" data-target="#addModal"><i class="fa fa-plus"></i> Add Category</button>'
+    : '',
+));
+?>
 
-  <!-- Main content -->
-  <section class="content">
-    <!-- Small boxes (Stat box) -->
-    <div class="row">
-      <div class="col-md-12 col-xs-12">
-
-        <div id="messages"></div>
-
-        <?php if($this->session->flashdata('success')): ?>
-          <div class="alert alert-success alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('success'); ?>
-          </div>
-        <?php elseif($this->session->flashdata('error')): ?>
-          <div class="alert alert-error alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('error'); ?>
-          </div>
+<div class="box">
+  <?php $this->load->view('templates/partials/card_head', array(
+    'ct_title'    => 'All categories',
+    'ct_subtitle' => 'Search, edit or remove category records',
+    'ct_action'   => '<span class="hidden items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-500 ring-1 ring-slate-200 sm:inline-flex"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Live data</span>',
+  )); ?>
+  <div class="box-body">
+    <table id="manageTable" class="table table-bordered table-striped">
+      <thead>
+      <tr>
+        <th>Category Name</th>
+        <th>Status</th>
+        <?php if(in_array('updateCategory', $user_permission) || in_array('deleteCategory', $user_permission)): ?>
+          <th class="text-right">Action</th>
         <?php endif; ?>
+      </tr>
+      </thead>
 
-        <?php if(in_array('createCategory', $user_permission)): ?>
-          <button class="btn btn-primary" data-toggle="modal" data-target="#addModal">Add Category</button>
-          <br /> <br />
-        <?php endif; ?>
-
-        <div class="box">
-          <div class="box-header">
-            <h3 class="box-title">Manage Categories</h3>
-          </div>
-          <!-- /.box-header -->
-          <div class="box-body">
-            <table id="manageTable" class="table table-bordered table-striped">
-              <thead>
-              <tr>
-                <th>Category Name</th>
-                <th>Status</th>
-                <?php if(in_array('updateCategory', $user_permission) || in_array('deleteCategory', $user_permission)): ?>
-                  <th>Action</th>
-                <?php endif; ?>
-              </tr>
-              </thead>
-
-            </table>
-          </div>
-          <!-- /.box-body -->
-        </div>
-        <!-- /.box -->
-      </div>
-      <!-- col-md-12 -->
-    </div>
-    <!-- /.row -->
-    
-
-  </section>
-  <!-- /.content -->
+    </table>
+  </div>
 </div>
-<!-- /.content-wrapper -->
+
+<?php $this->load->view('templates/partials/page_end'); ?>
 
 <?php if(in_array('createCategory', $user_permission)): ?>
 <!-- create brand modal -->

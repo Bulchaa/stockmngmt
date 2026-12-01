@@ -1,77 +1,45 @@
-<!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
-  <!-- Content Header (Page header) -->
-  <section class="content-header">
-    <h1>
-      Manage
-      <small>Payment Accounts</small>
-    </h1>
-    <ol class="breadcrumb">
-      <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-      <li class="active">Payment Accounts</li>
-    </ol>
-  </section>
+<?php
+$this->load->view('templates/partials/page_start', array(
+  'pt_eyebrow'     => 'Finance',
+  'pt_title'       => 'Payment Accounts',
+  'pt_small'       => 'Manage',
+  'pt_description' => 'Bank wallets and Telebirr accounts customers can pay into.',
+  'pt_breadcrumb'  => array(
+    'Home'              => base_url('dashboard'),
+    'Payment Accounts'  => NULL,
+  ),
+  'pt_action'      => in_array('updateSetting', $user_permission)
+    ? '<button class="btn btn-primary" data-toggle="modal" data-target="#addBankModal"><i class="fa fa-plus"></i> Add Payment Account</button>'
+    : '',
+));
+?>
 
-  <!-- Main content -->
-  <section class="content">
-    <!-- Small boxes (Stat box) -->
-    <div class="row">
-      <div class="col-md-12 col-xs-12">
-
-        <div id="messages"></div>
-
-        <?php if($this->session->flashdata('success')): ?>
-          <div class="alert alert-success alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('success'); ?>
-          </div>
-        <?php elseif($this->session->flashdata('error')): ?>
-          <div class="alert alert-error alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('error'); ?>
-          </div>
-        <?php endif; ?>
-
+<div class="box">
+  <?php $this->load->view('templates/partials/card_head', array(
+    'ct_title'    => 'All payment accounts',
+    'ct_subtitle' => 'Search, edit or remove payment account records',
+    'ct_action'   => '<span class="hidden items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-500 ring-1 ring-slate-200 sm:inline-flex"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Live data</span>',
+  )); ?>
+  <div class="box-body">
+    <table id="manageTable" class="table table-bordered table-striped">
+      <thead>
+      <tr>
+        <th>Bank / Provider</th>
+        <th>Account Holder</th>
+        <th>Account Number</th>
+        <th>Category</th>
+        <th>Status</th>
         <?php if(in_array('updateSetting', $user_permission)): ?>
-          <button class="btn btn-primary" data-toggle="modal" data-target="#addBankModal">Add Payment Account</button>
-          <br /> <br />
+          <th class="text-right">Action</th>
         <?php endif; ?>
+      </tr>
+      </thead>
 
-        <div class="box">
-          <div class="box-header">
-            <h3 class="box-title">Manage Payment Accounts</h3>
-          </div>
-          <!-- /.box-header -->
-          <div class="box-body">
-            <table id="manageTable" class="table table-bordered table-striped">
-              <thead>
-              <tr>
-                <th>Bank / Provider</th>
-                <th>Account Holder</th>
-                <th>Account Number</th>
-                <th>Category</th>
-                <th>Status</th>
-                <?php if(in_array('updateSetting', $user_permission)): ?>
-                  <th>Action</th>
-                <?php endif; ?>
-              </tr>
-              </thead>
-
-            </table>
-          </div>
-          <!-- /.box-body -->
-        </div>
-        <!-- /.box -->
-      </div>
-      <!-- col-md-12 -->
-    </div>
-    <!-- /.row -->
-    
-
-  </section>
-  <!-- /.content -->
+    </table>
+  </div>
 </div>
-<!-- /.content-wrapper -->
+
+<?php $this->load->view('templates/partials/page_end'); ?>
 
 <?php if(in_array('updateSetting', $user_permission)): ?>
 <!-- create bank modal -->
