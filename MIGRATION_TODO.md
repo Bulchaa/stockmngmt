@@ -214,11 +214,38 @@ Full 30-page regression crawl → 28 clean (2 known pre-existing issues in untou
 - [ ] `customers/index.php` delete link → `customers/delete/<id>` requires `deleteCustomer`, but
       the controller requires `deleteUser` → mismatch → Part 3
 
-### 4d. Products (image upload, attributes, selects)
-- [ ] `products/index.php`
-- [ ] `products/create.php`
-- [ ] `products/edit.php`
-- [ ] **Commit:** `Migrate products views to Tailwind`
+### 4d. Products (image upload, attributes, selects) ✅ DONE — all converted & verified
+- [x] `products/index.php` (AJAX DataTable `#manageTable`, remove modal + `removeFunc()` JS kept
+      byte-identical, Add Product gated by `createProduct` in `pt_action`)
+- [x] `products/create.php` (+ explicit form action → `products/create` — the old action was
+      `<?php base_url('users/create') ?>` with **no `echo`**, i.e. copy-pasted from Users and
+      silently empty; styled validation errors)
+- [x] `products/edit.php` (+ explicit form action → `products/update/<id>` — old action was
+      `<?php base_url('product/update') ?>`, also missing `echo` **and** the wrong path and no
+      id; it only worked because an empty action posts to the current URL. Styled validation
+      errors; fixed copy-pasted Back link `users/` → `products/`)
+- [x] **Bug fix — extra `</div>` in `create.php`** (the known pre-existing delta −1):
+      `<div class="form-group"></div>` closed immediately, orphaning the following `</div>`.
+      Now delta 0.
+- [x] **Bug fix — 500 on missing product:** `Products::update()` rendered the edit view with
+      `null` `$product_data` when the id did not exist → `in_array(null)` fatal. Added a null
+      guard that redirects to the product list with an error flash.
+- [x] `glyphicon-*` → `fa fa-*` in the fileinput/JS strings (`tag`, `folder-open`, `remove`,
+      `ok-sign`, `exclamation-sign`)
+- [x] **Commit:** `Migrate products views to Tailwind`
+
+**Verification:** 3 product pages + AJAX endpoint (`fetchProductData` → valid JSON) + 3 POST
+validation checks → all clean; real product `update/5` renders with correct action and div/form
+balance 0; nonexistent id now redirects instead of crashing.
+Full 30-page regression crawl → **29 clean** (only `reports/sales` remains — known 4f item).
+
+**Pre-existing issues discovered in 4d (NOT caused by the migration):**
+- [ ] `products/index.php` image column renders a broken URL — the DB `image` column literally
+      contains `<p>You did not select a file to upload.</p>` (a CI upload error string was saved
+      as the filename by `upload_image()`), so `<img src="…/<p>You did not…</p>">` is emitted →
+      **data + upload-path fix in Part 3**
+- [ ] `products/{create,edit}.php` use `$_FILES['product_image']['size']` without
+      `isset()` — PHP notice when no file is chosen → guard in **Part 3**
 
 ### 4e. Orders (largest / most complex — schedule the most time)
 - [ ] `orders/index.php`

@@ -1,49 +1,35 @@
 
 
-<!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
-  <!-- Content Header (Page header) -->
-  <section class="content-header">
-    <h1>
-      Manage
-      <small>Products</small>
-    </h1>
-    <ol class="breadcrumb">
-      <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-      <li class="active">Products</li>
-    </ol>
-  </section>
+<?php
+$this->load->view('templates/partials/page_start', array(
+  'pt_eyebrow'     => 'Catalogue',
+  'pt_title'       => 'Products',
+  'pt_small'       => 'Create',
+  'pt_description' => 'Register a product with its image, pricing and stock details.',
+  'pt_breadcrumb'  => array(
+    'Home'     => base_url('dashboard'),
+    'Products' => base_url('products/'),
+    'Create'   => NULL,
+  ),
+  'pt_action'      => '<a href="' . base_url('products/') . '" class="btn btn-default"><i class="fa fa-arrow-left"></i> Back to list</a>',
+));
+?>
 
-  <!-- Main content -->
-  <section class="content">
-    <!-- Small boxes (Stat box) -->
-    <div class="row">
-      <div class="col-md-12 col-xs-12">
-
-        <div id="messages"></div>
-
-        <?php if($this->session->flashdata('success')): ?>
-          <div class="alert alert-success alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('success'); ?>
-          </div>
-        <?php elseif($this->session->flashdata('error')): ?>
-          <div class="alert alert-error alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('error'); ?>
-          </div>
-        <?php endif; ?>
-
-
-        <div class="box">
-          <div class="box-header">
-            <h3 class="box-title">Add Product</h3>
-          </div>
-          <!-- /.box-header -->
-          <form role="form" action="<?php base_url('users/create') ?>" method="post" enctype="multipart/form-data">
+<div class="box">
+  <?php $this->load->view('templates/partials/card_head', array(
+    'ct_title'    => 'Add product',
+    'ct_subtitle' => 'JPG, PNG or GIF up to 1500 KB',
+  )); ?>
+  <form role="form" action="<?php echo base_url('products/create') ?>" method="post" enctype="multipart/form-data">
               <div class="box-body">
 
-                <?php echo validation_errors(); ?>
+                <?php if (validation_errors()): ?>
+                  <div class="alert alert-error alert-dismissible" role="alert">
+                    <i class="fa fa-exclamation-circle mt-0.5"></i>
+                    <div class="flex-1 space-y-1"><?php echo validation_errors('<p class="text-sm font-medium text-rose-700">', '</p>'); ?></div>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>
+                  </div>
+                <?php endif; ?>
 
                 <div class="form-group">
 
@@ -70,7 +56,7 @@
                   <input type="text" class="form-control" id="price" name="price" placeholder="Enter price" autocomplete="off" />
                 </div>
 
-                <div class="form-group"></div>
+                <div class="form-group">
                   <label for="qty">Qty/በዛት</label>
                   <input type="text" class="form-control" id="qty" name="qty" placeholder="Enter Qty" autocomplete="off" />
                 </div>
@@ -137,20 +123,11 @@
                 <button type="submit" class="btn btn-primary">Save Changes</button>
                 <a href="<?php echo base_url('products/') ?>" class="btn btn-warning">Back</a>
               </div>
-            </form>
-          <!-- /.box-body -->
-        </div>
-        <!-- /.box -->
-      </div>
-      <!-- col-md-12 -->
-    </div>
-    <!-- /.row -->
-    
+  </form>
+  </div>
+  <!-- /.box -->
 
-  </section>
-  <!-- /.content -->
-</div>
-<!-- /.content-wrapper -->
+<?php $this->load->view('templates/partials/page_end'); ?>
 
 <script type="text/javascript">
   $(document).ready(function() {
@@ -162,7 +139,7 @@
     
     var btnCust = '<button type="button" class="btn btn-secondary" title="Add picture tags" ' + 
         'onclick="alert(\'Call your custom code here.\')">' +
-        '<i class="glyphicon glyphicon-tag"></i>' +
+        '<i class="fa fa-tag"></i>' +
         '</button>'; 
     $("#product_image").fileinput({
         overwriteInitial: true,
@@ -171,8 +148,8 @@
         showCaption: false,
         browseLabel: '',
         removeLabel: '',
-        browseIcon: '<i class="glyphicon glyphicon-folder-open"></i>',
-        removeIcon: '<i class="glyphicon glyphicon-remove"></i>',
+        browseIcon: '<i class="fa fa-folder-open"></i>',
+        removeIcon: '<i class="fa fa-times"></i>',
         removeTitle: 'Cancel or reset changes',
         elErrorContainer: '#kv-avatar-errors-1',
         msgErrorClass: 'alert alert-block alert-danger',

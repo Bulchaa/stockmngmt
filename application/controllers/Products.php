@@ -261,6 +261,11 @@ class Products extends Admin_Controller
             $this->data['stores'] = $this->model_stores->getActiveStore();          
 
             $product_data = $this->model_products->getProductData($product_id);
+            if(!$product_data) {
+                // product id does not exist — avoid rendering the edit form with null data
+                $this->session->set_flashdata('error', 'Product not found');
+                redirect('products/', 'refresh');
+            }
             $this->data['product_data'] = $product_data;
             $this->render_template('products/edit', $this->data); 
         }   
