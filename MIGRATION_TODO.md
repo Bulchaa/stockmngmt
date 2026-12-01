@@ -173,14 +173,46 @@ converted pages, div balance 0, validation-error styling confirmed by POSTing em
 - [ ] `products/create.php` — one extra `</div>` in legacy markup (delta −1) → fix in **4d**
 - [ ] `reports/sales.php:191` — `foreach ($total …)` on null when no sales data exist → guard in **4f**
 
-### 4c. Customers
-- [ ] `customers/index.php`
-- [ ] `customers/create.php`
-- [ ] `customers/edit.php`
-- [ ] `customers/delete.php`
-- [ ] `customers/profile.php`
-- [ ] `customers/setting.php`
-- [ ] **Commit:** `Migrate customers views to Tailwind`
+### 4c. Customers ✅ DONE — all converted & verified
+- [x] `customers/index.php` (server-rendered table, Add Customer gated by `createCustomer`,
+      moved into `pt_action`)
+- [x] `customers/create.php` (+ explicit form action, styled validation errors)
+- [x] `customers/edit.php` (+ explicit form action → `customers/edit/<id>` — the old empty action
+      relied on the current URL; styled validation errors; fixed copy-pasted `#mainUserNav` /
+      `#manageUserNav` → `#mainCustomerNav` / `#manageCustomerNav`)
+- [x] `customers/delete.php` (confirmation card; form action corrected from `users/delete/<id>`
+      → `customers/delete/<id>`, cancel → `customers`; fixed copy-pasted user nav IDs)
+- [x] `customers/profile.php`
+- [x] `customers/setting.php` (+ styled validation errors, `type="password"` already applied in 4b)
+- [x] **Bonus — `</form>` bug fix across 4b:** the 4b form-mode splice dropped the closing
+      `</form>` tag on `users/{create,edit,setting}` and `groups/{create,edit}` (div-balance
+      could not catch it). Re-inserted on all 5; `tail_box.php` now emits `</form>` so future
+      form splices are correct. App-wide `<form>`/`</form>` balance verified = 0 delta.
+- [x] **Commit:** `Migrate customers views to Tailwind`
+
+**Verification:** 6 customer pages + 2 POST validation checks → all clean, div balance 0,
+form balance 0, styled errors confirmed, `customers/edit/1` posts to the correct URL.
+Full 30-page regression crawl → 28 clean (2 known pre-existing issues in untouched legacy views).
+
+**Pre-existing issues discovered in 4c (NOT caused by the migration):**
+- [ ] **Permission data gap:** `stock.sql` seeds the Administrator group with 56 permissions but
+      **zero customer permissions** (`viewCustomer`/`createCustomer`/`updateCustomer`/
+      `deleteCustomer` are absent), so `Customers::index()` and `Customers::edit()` redirected
+      every user to the dashboard before rendering. The group editor already offers these
+      checkboxes. Worked around locally by granting all 4 to group 1 (60 perms now) —
+      **add the 4 customer permissions to `stock.sql`** so fresh installs work → Part 3
+- [ ] `Customers::create()` checks `createUser` and `Customers::delete()` checks `deleteUser`
+      instead of `createCustomer`/`deleteCustomer` (copy-paste from Users controller) → Part 3
+- [ ] `Customers::delete()` renders the **`users/delete`** view and calls
+      `model_users->delete()` — which deletes from the `users` table, not `customer`.
+      `Model_customers::delete()` exists but also deletes from `users` (wrong table).
+      `customers/{delete,profile,setting}.php` are therefore dead views (controller renders
+      the `users/*` equivalents) — converted anyway so they are ready when the controller is
+      fixed → Part 3
+- [ ] `Customers::profile()` / `Customers::setting()` render `users/profile` / `users/setting`
+      (same copy-paste pattern) → Part 3
+- [ ] `customers/index.php` delete link → `customers/delete/<id>` requires `deleteCustomer`, but
+      the controller requires `deleteUser` → mismatch → Part 3
 
 ### 4d. Products (image upload, attributes, selects)
 - [ ] `products/index.php`

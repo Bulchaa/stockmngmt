@@ -258,6 +258,7 @@ $this->load->view('templates/partials/page_start', array(
                 <button type="submit" class="btn btn-primary">Update Changes</button>
                 <a href="<?php echo base_url('groups/') ?>" class="btn btn-warning">Back</a>
               </div>
+  </form>
   </div>
   <!-- /.box -->
 

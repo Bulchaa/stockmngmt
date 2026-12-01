@@ -1,49 +1,28 @@
 
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-      <h1>
-        Manage
-        <small>Customers</small>
-      </h1>
-      <ol class="breadcrumb">
-        <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-        <li class="active">Customers</li>
-      </ol>
-    </section>
+<?php
+$this->load->view('templates/partials/page_start', array(
+  'pt_eyebrow'     => 'Sales',
+  'pt_title'       => 'Customers',
+  'pt_small'       => 'Manage',
+  'pt_description' => 'Client organizations and the employees who place printing orders.',
+  'pt_breadcrumb'  => array(
+    'Home'      => base_url('dashboard'),
+    'Customers' => NULL,
+  ),
+  'pt_action'      => in_array('createCustomer', $user_permission)
+    ? '<a href="' . base_url('customers/create') . '" class="btn btn-primary"><i class="fa fa-plus"></i> Add Customer</a>'
+    : '',
+));
+?>
 
-    <!-- Main content -->
-    <section class="content">
-      <!-- Small boxes (Stat box) -->
-      <div class="row">
-        <div class="col-md-12 col-xs-12">
-
-          <?php if($this->session->flashdata('success')): ?>
-            <div class="alert alert-success alert-dismissible" role="alert">
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('success'); ?>
-            </div>
-          <?php elseif($this->session->flashdata('error')): ?>
-            <div class="alert alert-error alert-dismissible" role="alert">
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('error'); ?>
-            </div>
-          <?php endif; ?>
-          
-          <?php if(in_array('createCustomer', $user_permission)): ?>
-            <a href="<?php echo base_url('customers/create') ?>" class="btn btn-primary">Add Customer</a>
-            <br /> <br />
-          <?php endif; ?>
-
-
-          <div class="box">
-            <div class="box-header">
-              <h3 class="box-title">Manage Customers</h3>
-            </div>
-            <!-- /.box-header -->
-            <div class="box-body">
+<div class="box">
+  <?php $this->load->view('templates/partials/card_head', array(
+    'ct_title'    => 'All customers',
+    'ct_count'    => is_array($user_data) ? count($user_data) : 0,
+    'ct_subtitle' => 'Search, edit or remove customer records',
+  )); ?>
+  <div class="box-body">
               <table id="userTable" class="table table-bordered table-striped">
                 <thead>
                 <tr>
@@ -84,20 +63,12 @@
                   <?php endif; ?>
                 </tbody>
               </table>
-            </div>
-            <!-- /.box-body -->
-          </div>
-          <!-- /.box -->
-        </div>
-        <!-- col-md-12 -->
-      </div>
-      <!-- /.row -->
-      
-
-    </section>
-    <!-- /.content -->
+    </div>
+    <!-- /.box-body -->
   </div>
-  <!-- /.content-wrapper -->
+  <!-- /.box -->
+
+<?php $this->load->view('templates/partials/page_end'); ?>
 
   <script type="text/javascript">
     $(document).ready(function() {

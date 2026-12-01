@@ -97,6 +97,7 @@ $this->load->view('templates/partials/page_start', array(
                 <button type="submit" class="btn btn-primary">Save Changes</button>
                 <a href="<?php echo base_url('users/') ?>" class="btn btn-warning">Back</a>
               </div>
+  </form>
   </div>
   <!-- /.box -->
 
