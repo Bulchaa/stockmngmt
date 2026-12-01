@@ -1,45 +1,35 @@
 
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-      <h1>
-        Manage
-        <small>Users</small>
-      </h1>
-      <ol class="breadcrumb">
-        <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-        <li class="active">Users</li>
-      </ol>
-    </section>
+<?php
+$this->load->view('templates/partials/page_start', array(
+  'pt_eyebrow'     => 'Access',
+  'pt_title'       => 'Users',
+  'pt_small'       => 'Create',
+  'pt_description' => 'Create a staff account and assign its permission group.',
+  'pt_breadcrumb'  => array(
+    'Home'   => base_url('dashboard'),
+    'Users'  => base_url('users/'),
+    'Create' => NULL,
+  ),
+  'pt_action'      => '<a href="' . base_url('users/') . '" class="btn btn-default"><i class="fa fa-arrow-left"></i> Back to list</a>',
+));
+?>
 
-    <!-- Main content -->
-    <section class="content">
-      <!-- Small boxes (Stat box) -->
-      <div class="row">
-        <div class="col-md-12 col-xs-12">
-          
-          <?php if($this->session->flashdata('success')): ?>
-            <div class="alert alert-success alert-dismissible" role="alert">
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('success'); ?>
-            </div>
-          <?php elseif($this->session->flashdata('error')): ?>
-            <div class="alert alert-error alert-dismissible" role="alert">
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('error'); ?>
-            </div>
-          <?php endif; ?>
-
-          <div class="box">
-            <div class="box-header">
-              <h3 class="box-title">Add User</h3>
-            </div>
-            <form role="form" action="<?php base_url('users/create') ?>" method="post">
+<div class="box">
+  <?php $this->load->view('templates/partials/card_head', array(
+    'ct_title'    => 'Add user',
+    'ct_subtitle' => 'Username must be 5–12 characters and the password at least 8',
+  )); ?>
+  <form role="form" action="<?php echo base_url('users/create') ?>" method="post">
               <div class="box-body">
 
-                <?php echo validation_errors(); ?>
+                <?php if (validation_errors()): ?>
+                  <div class="alert alert-error alert-dismissible" role="alert">
+                    <i class="fa fa-exclamation-circle mt-0.5"></i>
+                    <div class="flex-1 space-y-1"><?php echo validation_errors('<p class="text-sm font-medium text-rose-700">', '</p>'); ?></div>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>
+                  </div>
+                <?php endif; ?>
 
                 <div class="form-group">
                   <label for="groups">Groups</label>
@@ -63,7 +53,7 @@
 
                 <div class="form-group">
                   <label for="password">Password</label>
-                  <input type="text" class="form-control" id="password" name="password" placeholder="Password" autocomplete="off">
+                  <input type="password" class="form-control" id="password" name="password" placeholder="Password" autocomplete="off">
                 </div>
 
                 <div class="form-group">
@@ -107,19 +97,10 @@
                 <button type="submit" class="btn btn-primary">Save Changes</button>
                 <a href="<?php echo base_url('users/') ?>" class="btn btn-warning">Back</a>
               </div>
-            </form>
-          </div>
-          <!-- /.box -->
-        </div>
-        <!-- col-md-12 -->
-      </div>
-      <!-- /.row -->
-      
-
-    </section>
-    <!-- /.content -->
   </div>
-  <!-- /.content-wrapper -->
+  <!-- /.box -->
+
+<?php $this->load->view('templates/partials/page_end'); ?>
 
 <script type="text/javascript">
   $(document).ready(function() {

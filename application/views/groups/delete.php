@@ -1,55 +1,43 @@
 
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-      <h1>
-        Manage
-        <small>Groups</small>
-      </h1>
-      <ol class="breadcrumb">
-        <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-        <li><a href="<?php echo base_url('groups/') ?>">Groups</a></li>
-        <li class="active">Delete</li>
-      </ol>
-    </section>
+<?php
+$this->load->view('templates/partials/page_start', array(
+  'pt_eyebrow'     => 'Access',
+  'pt_title'       => 'Groups',
+  'pt_small'       => 'Delete',
+  'pt_description' => 'Confirm the removal of a permission group.',
+  'pt_breadcrumb'  => array(
+    'Home'    => base_url('dashboard'),
+    'Groups'  => base_url('groups/'),
+    'Delete'  => NULL,
+  ),
+));
+?>
 
-    <!-- Main content -->
-    <section class="content">
-      <!-- Small boxes (Stat box) -->
-      <div class="row">
-        <div class="col-md-12 col-xs-12">
-          
-          <?php if($this->session->flashdata('success')): ?>
-            <div class="alert alert-success alert-dismissible" role="alert">
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('success'); ?>
-            </div>
-          <?php elseif($this->session->flashdata('error')): ?>
-            <div class="alert alert-error alert-dismissible" role="alert">
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('error'); ?>
-            </div>
-          <?php endif; ?>
-
-          <h1>Do you really want to remove ?</h1>
-
-          <form action="<?php echo base_url('groups/delete/'.$id) ?>" method="post">
-            <input type="submit" class="btn btn-primary" name="confirm" value="Confirm">
-            <a href="<?php echo base_url('groups') ?>" class="btn btn-warning">Cancel</a>
-          </form>
-
-        </div>
-        <!-- col-md-12 -->
+<div class="box">
+  <?php $this->load->view('templates/partials/card_head', array(
+    'ct_title'    => 'Remove group',
+    'ct_subtitle' => 'This action is permanent',
+  )); ?>
+  <div class="box-body">
+    <div class="flex items-start gap-3 rounded-xl bg-rose-50 px-4 py-3.5 ring-1 ring-rose-200">
+      <i class="fa fa-exclamation-triangle mt-0.5 text-rose-500"></i>
+      <div>
+        <p class="text-sm font-bold text-rose-700">Do you really want to remove this group?</p>
+        <p class="mt-0.5 text-xs leading-5 text-rose-600">Users assigned to this group will lose its permissions. This action cannot be undone.</p>
       </div>
-      <!-- /.row -->
-      
+    </div>
 
-    </section>
-    <!-- /.content -->
+    <div class="mt-5 flex flex-wrap items-center gap-3">
+      <form action="<?php echo base_url('groups/delete/'.$id) ?>" method="post">
+        <button type="submit" name="confirm" value="Confirm" class="btn btn-danger"><i class="fa fa-trash"></i> Yes, remove</button>
+      </form>
+      <a href="<?php echo base_url('groups') ?>" class="btn btn-default"><i class="fa fa-times"></i> Cancel</a>
+    </div>
   </div>
-  <!-- /.content-wrapper -->
+</div>
+
+<?php $this->load->view('templates/partials/page_end'); ?>
 
 
 <script type="text/javascript">

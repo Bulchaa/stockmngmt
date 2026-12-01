@@ -1,47 +1,33 @@
 
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-      <h1>
-        User
-        <small>Setting</small>
-      </h1>
-      <ol class="breadcrumb">
-        <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-        <li class="active">Setting</li>
-      </ol>
-    </section>
+<?php
+$this->load->view('templates/partials/page_start', array(
+  'pt_eyebrow'     => 'Account',
+  'pt_title'       => 'Settings',
+  'pt_small'       => 'Profile',
+  'pt_description' => 'Update your personal information or change your password.',
+  'pt_breadcrumb'  => array(
+    'Home'     => base_url('dashboard'),
+    'Settings' => NULL,
+  ),
+));
+?>
 
-    <!-- Main content -->
-    <section class="content">
-      <!-- Small boxes (Stat box) -->
-      <div class="row">
-        <div class="col-md-12 col-xs-12">
-
-
-          <?php if($this->session->flashdata('success')): ?>
-            <div class="alert alert-success alert-dismissible" role="alert">
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('success'); ?>
-            </div>
-          <?php elseif($this->session->flashdata('error')): ?>
-            <div class="alert alert-error alert-dismissible" role="alert">
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('error'); ?>
-            </div>
-          <?php endif; ?>
-
-          <div class="box">
-            <div class="box-header">
-              <h3 class="box-title">Update Information</h3>
-            </div>
-            <!-- /.box-header -->
-            <form role="form" action="<?php base_url('users/setting') ?>" method="post">
+<div class="box">
+  <?php $this->load->view('templates/partials/card_head', array(
+    'ct_title'    => 'Update information',
+    'ct_subtitle' => 'Leave both password fields empty to keep your current password',
+  )); ?>
+  <form role="form" action="<?php echo base_url('users/setting') ?>" method="post">
               <div class="box-body">
 
-                <?php echo validation_errors(); ?>
+                <?php if (validation_errors()): ?>
+                  <div class="alert alert-error alert-dismissible" role="alert">
+                    <i class="fa fa-exclamation-circle mt-0.5"></i>
+                    <div class="flex-1 space-y-1"><?php echo validation_errors('<p class="text-sm font-medium text-rose-700">', '</p>'); ?></div>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>
+                  </div>
+                <?php endif; ?>
 
                 <div class="form-group">
                   <label for="username">Username</label>
@@ -95,7 +81,7 @@
 
                 <div class="form-group">
                   <label for="password">Password</label>
-                  <input type="text" class="form-control" id="password" name="password" placeholder="Password" autocomplete="off">
+                  <input type="password" class="form-control" id="password" name="password" placeholder="Password" autocomplete="off">
                 </div>
 
                 <div class="form-group">
@@ -110,18 +96,9 @@
                 <button type="submit" class="btn btn-primary">Save Changes</button>
                 <a href="<?php echo base_url('users/') ?>" class="btn btn-warning">Back</a>
               </div>
-            </form>
-          </div>
-          <!-- /.box -->
-        </div>
-       
-      </div>
-      <!-- /.row -->
-      
-
-    </section>
-    <!-- /.content -->
   </div>
-  <!-- /.content-wrapper -->
+  <!-- /.box -->
+
+<?php $this->load->view('templates/partials/page_end'); ?>
 
  

@@ -149,18 +149,29 @@ then `git commit`.
 6. Close with `$this->load->view('templates/partials/page_end');`
 7. Leave modals + JS **untouched** (only swap `glyphicon-*` icons for `fa fa-*`)
 
-### 4b. Users & access control
-- [ ] `users/index.php`
-- [ ] `users/create.php`
-- [ ] `users/edit.php`
-- [ ] `users/delete.php`
-- [ ] `users/profile.php`
-- [ ] `users/setting.php`
-- [ ] `groups/index.php`
-- [ ] `groups/create.php`
-- [ ] `groups/edit.php`
-- [ ] `groups/delete.php`
-- [ ] **Commit:** `Migrate users & groups views to Tailwind`
+### 4b. Users & access control ✅ DONE — all converted & verified
+- [x] `users/index.php` (server-rendered table, count badge in card head)
+- [x] `users/create.php` (+ explicit form action, styled validation errors, `type="password"`)
+- [x] `users/edit.php` (+ explicit form action, styled validation errors, `type="password"`)
+- [x] `users/delete.php` (confirmation card with danger/cancel buttons)
+- [x] `users/profile.php`
+- [x] `users/setting.php` (+ styled validation errors, `type="password"`)
+- [x] `groups/index.php`
+- [x] `groups/create.php` (+ explicit form action, styled validation errors)
+- [x] `groups/edit.php` (+ explicit form action — targets `groups/edit/<id>`; there is **no**
+      `Groups::update()` method, so the old empty `action` was relying on the current URL)
+- [x] `groups/delete.php` (confirmation card)
+- [x] `page_end.php` bug fix: was missing the `</div>` closing `page-body` → **+1 unclosed div on
+      every converted page**; now all pages report a balanced `<div>` count (delta 0)
+- [x] Bonus: `customers/setting.php` password field switched to `type="password"`
+- [x] **Commit:** `Migrate users & groups views to Tailwind`
+
+**Verification:** 30-page crawl (converted + shell + still-legacy) → 28 clean, 0 PHP issues on all
+converted pages, div balance 0, validation-error styling confirmed by POSTing empty forms.
+
+**Known pre-existing issues found (NOT caused by the migration) — fix when their phase arrives:**
+- [ ] `products/create.php` — one extra `</div>` in legacy markup (delta −1) → fix in **4d**
+- [ ] `reports/sales.php:191` — `foreach ($total …)` on null when no sales data exist → guard in **4f**
 
 ### 4c. Customers
 - [ ] `customers/index.php`

@@ -1,3 +1,4 @@
+      </div>
       <!-- /.page-body -->
     </section>
   <!-- /.content -->
