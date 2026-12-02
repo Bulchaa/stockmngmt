@@ -6,36 +6,25 @@
       return is_array($user_permission) && in_array($permission, $user_permission);
   };
 ?>
-<div class="content-wrapper">
-  <!-- Content Header -->
-  <section class="content-header">
-    <div>
-      <p class="text-[11px] font-bold uppercase tracking-[.22em] text-indigo-500">Overview</p>
-      <h1 class="mt-1">
-        Dashboard
-        <small>Control panel</small>
-      </h1>
-      <p class="mt-1 text-sm text-slate-500">
-        Welcome back, <span class="font-semibold text-slate-700"><?php echo html_escape((string) $this->session->userdata('username')); ?></span>.
-        Here is the latest snapshot of your business.
-      </p>
-    </div>
-    <div class="flex flex-wrap items-center gap-2">
-      <?php if($can('createOrder')): ?>
-        <a href="<?php echo base_url('orders/create') ?>" class="btn btn-primary">
-          <i class="fa fa-plus"></i> New Order
-        </a>
-      <?php endif; ?>
-      <?php if($can('viewReports')): ?>
-        <a href="<?php echo base_url('reports/') ?>" class="btn btn-default">
-          <i class="fa fa-bar-chart"></i> Reports
-        </a>
-      <?php endif; ?>
-    </div>
-  </section>
-
-  <!-- Main content -->
-  <section class="content">
+<?php
+$this->load->view('templates/partials/page_start', array(
+	'pt_eyebrow'     => 'Overview',
+	'pt_title'       => 'Dashboard',
+	'pt_small'       => 'Control panel',
+	'pt_description' => 'Welcome back, ' . $this->session->userdata('username') . '. Here is the latest snapshot of your business.',
+	'pt_breadcrumb'  => array(
+		'Home'      => base_url('dashboard'),
+		'Dashboard' => NULL,
+	),
+	'pt_action'      =>
+		($can('createOrder')
+			? '<a href="' . base_url('orders/create') . '" class="btn btn-primary"><i class="fa fa-plus"></i> New Order</a>'
+			: '')
+		. ($can('viewReports')
+			? '<a href="' . base_url('reports/') . '" class="btn btn-default"><i class="fa fa-bar-chart"></i> Reports</a>'
+			: ''),
+));
+?>
 
     <!-- Hero -->
     <div class="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-r from-slate-950 via-indigo-950 to-violet-950 p-6 text-white shadow-2xl shadow-indigo-950/30 sm:p-8">
@@ -76,7 +65,7 @@
         <a href="<?php echo base_url('products/') ?>" class="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-card-hover">
           <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-cyan-500/10"></div>
           <div class="relative flex items-start justify-between">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-sky-600 text-white shadow-lg shadow-cyan-500/25"><i class="ion ion-bag"></i></span>
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-sky-600 text-white shadow-lg shadow-cyan-500/25"><i class="fa fa-cube"></i></span>
             <i class="fa fa-arrow-right text-slate-300 transition group-hover:translate-x-1 group-hover:text-indigo-500"></i>
           </div>
           <p class="relative mt-4 text-3xl font-black tracking-tight text-slate-900"><?php echo (int) $total_products; ?></p>
@@ -142,7 +131,7 @@
         <a href="<?php echo base_url('users/') ?>" class="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-card-hover">
           <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-amber-500/10"></div>
           <div class="relative flex items-start justify-between">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg shadow-amber-500/25"><i class="ion ion-android-people"></i></span>
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg shadow-amber-500/25"><i class="fa fa-users"></i></span>
             <i class="fa fa-arrow-right text-slate-300 transition group-hover:translate-x-1 group-hover:text-indigo-500"></i>
           </div>
           <p class="relative mt-4 text-3xl font-black tracking-tight text-slate-900"><?php echo (int) $total_users; ?></p>
@@ -153,7 +142,7 @@
         <a href="<?php echo base_url('stores/') ?>" class="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-card-hover">
           <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-teal-500/10"></div>
           <div class="relative flex items-start justify-between">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-cyan-600 text-white shadow-lg shadow-teal-500/25"><i class="ion ion-android-home"></i></span>
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-cyan-600 text-white shadow-lg shadow-teal-500/25"><i class="fa fa-home"></i></span>
             <i class="fa fa-arrow-right text-slate-300 transition group-hover:translate-x-1 group-hover:text-indigo-500"></i>
           </div>
           <p class="relative mt-4 text-3xl font-black tracking-tight text-slate-900"><?php echo (int) $total_stores; ?></p>
@@ -287,10 +276,7 @@
       </div>
     <?php endif; ?>
 
-  </section>
-  <!-- /.content -->
-</div>
-<!-- /.content-wrapper -->
+<?php $this->load->view('templates/partials/page_end'); ?>
 
 <script type="text/javascript">
   $(document).ready(function() {

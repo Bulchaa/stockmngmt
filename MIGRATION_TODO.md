@@ -352,11 +352,27 @@ renders the date-range title; `reports` year POST OK; `company` form action now 
       `application/views` now returns 0, and the rendered HTML of 10 pages contains no
       `glyphicon`.**
 
-### 4g. Finish & shell leftovers
-- [ ] `dashboard.php` — remove remaining legacy classes (currently MIXED)
-- [ ] `errors/html/error_404.php`, `error_500/error_general.php`, `error_db.php`, `error_php.php`, `error_exception.php`
-- [ ] `welcome_message.php` — delete or restyle (CI default, unused)
-- [ ] **Commit:** `Migrate error pages and dashboard cleanup`
+### 4g. Finish & shell leftovers ✅ DONE — all converted & verified
+- [x] `dashboard.php` — hand-rolled header replaced with `page_start`/`page_end` (eyebrow, title,
+      description with the logged-in username, action buttons moved into `pt_action`); the 3 legacy
+      `ion ion-*` icons → `fa fa-*` (`cube`, `users`, `home`), so Ionicons is now unused app-wide
+- [x] `errors/html/error_404.php`, `error_general.php`, `error_db.php` — full-page redesign in the
+      Tailwind design language (gradient backdrop, rounded card, indigo bar, dashboard/home + back
+      buttons, monospace log hint). Self-contained inline CSS so they render even when assets or the
+      DB are down. **Bug fix:** `base_url()` is *not* available when the router raises a 404 (helpers
+      are autoloaded only once a controller runs) → the template now uses `function_exists('base_url')`
+      with a front-controller-derived fallback URL + label (`Back to home`), otherwise every 404
+      turned into a 500 `Call to undefined function base_url()`.
+- [x] `errors/html/error_php.php`, `error_exception.php` — restyled fragments (rose warning card,
+      inline styles only; they are `include`d mid-response and must stay fragments). All PHP logic,
+      variables and backtrace filtering byte-identical.
+- [x] `welcome_message.php` — **deleted** (CI default, referenced nowhere; `default_controller` is `site`)
+- [x] **Commit:** `Migrate error pages and dashboard cleanup`
+
+**Verification:** full crawl (21 pages + 2 POSTs) → all clean, div/form balance 0, 0 PHP warnings;
+dashboard renders the shared header with the username and no `ion` icons; `/this/route/does/not/exist`
+→ HTTP **404** (not 500) with the new design, balanced markup and a working home link; `php -l` clean
+on every touched file.
 
 ### Phase 2 exit criteria
 - [ ] Grep returns zero legacy patterns across `application/views`:
