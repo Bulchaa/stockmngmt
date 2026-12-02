@@ -38,7 +38,7 @@ $this->load->view('templates/partials/page_start', array(
                   <label for="time" class="col-sm-12 control-label">Date: <?php echo date('h:i a') ?></label>
                 </div>
 
-                <div class="col-md-5 col-xs-12 pull pull-left">
+                <div class="float-left w-full md:w-5/12">
 <?php
 $users_data = $this->model_customers->getCustomerData($order_data['order']['customer_name']);
 if (!is_array($users_data)) {
@@ -137,7 +137,7 @@ if (!is_array($users_data)) {
 
                 <br /> <br/>
 
-                <div class="col-md-6 col-xs-12 pull pull-right">
+                <div class="float-right w-full md:w-1/2">
 
                   <div class="form-group">
                     <label for="gross_amount" class="col-sm-5 control-label">Gross Amount</label>

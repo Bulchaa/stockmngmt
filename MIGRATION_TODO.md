@@ -15,7 +15,7 @@
 | Design tokens: brand palette, `shadow-card`, Inter font, animations | ✅ done |
 | App shell: `templates/header.php`, `side_menubar.php`, `header_menu.php`, `footer.php` | ✅ done |
 | `login.php`, `dashboard.php` | ✅ done |
-| **45 content views under `application/views/**`** | ❌ still Bootstrap 3 / AdminLTE markup |
+| **45 content views under `application/views/**`** | ✅ all converted (Phase 2 complete) |
 | Bootstrap 3 CSS + ~15 legacy plugin CSS/JS in `header.php` | ⚠️ still required by legacy views |
 | Compat layer in `assets/css/tailwind.src.css` (~1,000 lines) | ⚠️ crutch — must shrink to ~0 at the end |
 
@@ -374,12 +374,32 @@ dashboard renders the shared header with the username and no `ion` icons; `/this
 → HTTP **404** (not 500) with the new design, balanced markup and a working home link; `php -l` clean
 on every touched file.
 
-### Phase 2 exit criteria
-- [ ] Grep returns zero legacy patterns across `application/views`:
+### Phase 2 exit criteria ✅ DONE
+- [x] **Grep returns zero legacy patterns across `application/views`** (exit sweep run 2026-12-02):
       ```powershell
-      Select-String -Path application\views\*.php -Pattern 'content-header|breadcrumb|col-md-\d|glyphicon|small-box' -Recurse
+      Get-ChildItem application\views -Recurse -Filter *.php |
+        Where-Object { $_.FullName -notmatch '\\templates\\partials\\' } |
+        Select-String -Pattern 'content-header|<ol class="breadcrumb"|col-md-\d|glyphicon|small-box'
+      # → no matches
       ```
-- [ ] `npm run build:css` succeeds with no warnings about unused content
+      Two deliberate refinements vs. the original command: `templates/partials/*` is excluded
+      (the shared shell is the *one* place `.content-header` / `<ol class="breadcrumb">` are
+      defined on purpose), and bare `breadcrumb` was narrowed to `<ol class="breadcrumb"` because
+      every view legitimately passes the `'pt_breadcrumb' => array(...)` variable to `page_start`.
+      The original command also used `Select-String -Recurse`, which does not exist — it always
+      failed instead of scanning.
+
+      **Exit sweep performed:** `col-md-*` removed from all 9 remaining spots —
+      `orders/{process,processByDate}.php` date-filter rows → `grid md:grid-cols-12` cards (also
+      fixed the misspelled `fa-calender` icon that rendered nothing), and the 7 order forms'
+      `col-md-4/5/6 … pull pull-left/right/center` → `float-left/float-right/mx-auto w-full md:w-1/3|5/12|1/2`
+      (byte-identical computed layout — the compat layer mapped those classes to exactly these
+      utilities). Plus the earlier `glyphicon` sweep (§4f).
+- [x] `npm run build:css` succeeds with no warnings about unused content
+      (only the pre-existing `caniuse-lite is outdated` browserslist notice)
+
+**Verification after the sweep:** 13 order/shell pages + `orders/process` date-filter POST → all
+HTTP 200, div/form balance 0, 0 PHP warnings, no `col-md-` in the rendered HTML.
 
 ---
 
@@ -475,10 +495,10 @@ Run alongside/after the UI work. Each item = its own commit.
 **Done (7):** `templates/header.php` · `templates/header_menu.php` · `templates/side_menubar.php` ·
 `templates/footer.php` · `login.php` · `dashboard.php` *(mixed → needs cleanup)* · `templates/header.php` shell
 
-**Remaining (45 content views):** listed with checkboxes in Phase 2 (§4a–4g).
+**Remaining (45 content views):** all converted — Phase 2 §4a–4g complete, exit criteria met.
 
 **Out of scope:** `application/views/errors/cli/*` (CLI only), `welcome_message.php` (CI default).
 
 ---
 
-*Last updated: 2026-12-02 — Phase 2 through §4f complete (4g pending).* 
+*Last updated: 2026-12-02 — Phase 2 complete (§4a–4g + exit criteria). Next: Phase 3 (detach from Bootstrap 3).* 

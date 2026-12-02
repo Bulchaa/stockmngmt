@@ -38,7 +38,7 @@ $this->load->view('templates/partials/page_start', array(
                   <label for="time" class="col-sm-12 control-label">Date: <?php echo date('h:i a') ?></label>
                 </div>
 
-                <div class="col-md-4 col-xs-12 pull pull-left">
+                <div class="float-left w-full md:w-1/3">
 <?php
 $users_data = $this->model_customers->getCustomerData($order_data['order']['customer_name']);
 if (!is_array($users_data)) {
@@ -118,7 +118,7 @@ if (!is_array($users_data)) {
 
                 <br /> <br/>
 
-                <div class="col-md-6 col-xs-12 pull pull-center">
+                <div class="mx-auto w-full md:w-1/2">
 <?php $current_process_status = isset($order_data['order']['process_status']) ? $order_data['order']['process_status'] : 0; ?>
 <div class="form-group">
                     <label class="col-sm-5 control-label" style="text-align:left;">Current Status</label>

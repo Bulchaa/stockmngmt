@@ -38,7 +38,7 @@ $this->load->view('templates/partials/page_start', array(
                   <label for="gross_amount" class="col-sm-12 control-label">Time: <?php echo date('h:i a') ?></label>
                 </div>
 
-                <div class="col-md-4 col-xs-12 pull pull-left">
+                <div class="float-left w-full md:w-1/3">
 
                   <div class="form-group">
                     <label for="gross_amount" class="col-sm-5 control-label" style="text-align:left;">Customer Name</label>
@@ -103,7 +103,7 @@ $this->load->view('templates/partials/page_start', array(
 
                 <br /> <br/>
 
-                <div class="col-md-6 col-xs-12 pull pull-right">
+                <div class="float-right w-full md:w-1/2">
 
                   <div class="form-group">
                     <label for="gross_amount" class="col-sm-5 control-label">Gross Amount</label>

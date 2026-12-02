@@ -13,37 +13,42 @@ $this->load->view('templates/partials/page_start', array(
 ));
 ?>
   <div class="box">
-           <div class="box-header">
-            <div class="row">
-              <form action="process" method="POST" autocomplete="off">
-                
-                <div class="col-md-5">
-                    <div class="input-group date">
-                        <div class="input-group-addon">
-                            <i class="fa fa-calendar"></i>
-                        </div>
-                        <input type="date" class="form-control datepicker pull-right" id="datepicker_1" name="date_from" value="<?php if(isset($_POST["date_from"])){ echo $_POST["date_from"]; }  ?>">
-                    </div>
-                </div>
-                <!-- col-md-5 -->
-                <div class="col-md-5">
-                    <div class="input-group date">
-                      <div class="input-group-addon">
-                        <i class="fa fa-calender"></i>
-                      </div>
-                      <input type="date" class="form-control datepicker pull-right" id="datepicker_2" name="date_to" value="<?php if(isset($_POST["date_to"])){ echo $_POST["date_to"]; }  ?>">
-                    </div>
-                </div>
-                <!-- col-md-5 -->
-                <div class="col-md-2">
-                    <div align="center">
-                        <button type="submit" class="btn btn-success" name="btnDateFilter" value="Filter By Date">Filter By Date</button>
-                    </div>
-                </div>
-                <!-- div.col-md-2 -->
-                
-              </form>
-            </div></div></div>
+    <?php $this->load->view('templates/partials/card_head', array(
+      'ct_title'    => 'Filter by date',
+      'ct_subtitle' => 'Leave both dates empty to include every order',
+    )); ?>
+    <div class="box-body">
+      <form action="process" method="POST" autocomplete="off" class="grid grid-cols-1 gap-4 md:grid-cols-12">
+
+        <div class="md:col-span-5">
+          <label for="datepicker_1" class="mb-1.5 block text-sm font-semibold text-slate-700">From</label>
+          <div class="input-group date">
+            <div class="input-group-addon">
+              <i class="fa fa-calendar"></i>
+            </div>
+            <input type="date" class="form-control datepicker pull-right" id="datepicker_1" name="date_from" value="<?php if(isset($_POST["date_from"])){ echo $_POST["date_from"]; }  ?>">
+          </div>
+        </div>
+
+        <div class="md:col-span-5">
+          <label for="datepicker_2" class="mb-1.5 block text-sm font-semibold text-slate-700">To</label>
+          <div class="input-group date">
+            <div class="input-group-addon">
+              <i class="fa fa-calendar"></i>
+            </div>
+            <input type="date" class="form-control datepicker pull-right" id="datepicker_2" name="date_to" value="<?php if(isset($_POST["date_to"])){ echo $_POST["date_to"]; }  ?>">
+          </div>
+        </div>
+
+        <div class="flex items-end md:col-span-2">
+          <div class="w-full text-center">
+            <button type="submit" class="btn btn-success" name="btnDateFilter" value="Filter By Date">Filter By Date</button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
 
 <div class="box">
   <?php $this->load->view('templates/partials/card_head', array(
