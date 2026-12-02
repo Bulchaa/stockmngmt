@@ -43,7 +43,8 @@ class Configuration extends Admin_Controller
 	}
 
 	/*
-	* Saves the Company tab form (company details + SMS settings).
+	* Saves the Company tab form (company details only).
+	* SMS configuration is now backend-only via ENV/system_settings.
 	*/
 	public function update_company()
 	{
@@ -71,9 +72,7 @@ class Configuration extends Admin_Controller
 				'facebook' => $this->input->post('facebook'),
 				'tiktok' => $this->input->post('tiktok'),
 				'currency' => $this->input->post('currency'),
-				'sms_enabled' => ($this->input->post('sms_enabled') == '1') ? 1 : 0,
-				'sms_token' => $this->input->post('sms_token'),
-				'sms_shortcode' => $this->input->post('sms_shortcode')
+				// SMS fields removed - now backend-only
 			);
 
 			$update = $this->model_company->update($data, 1);

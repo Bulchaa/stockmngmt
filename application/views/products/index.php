@@ -52,7 +52,7 @@ $this->load->view('templates/partials/page_start', array(
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-modal-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title">Remove Product</h4>
       </div>
 
@@ -61,7 +61,7 @@ $this->load->view('templates/partials/page_start', array(
           <p>Do you really want to remove?</p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-modal-close>Close</button>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
       </form>
@@ -117,7 +117,7 @@ function removeFunc(id)
             '</div>');
 
             // hide the modal
-            $("#removeModal").modal('hide');
+            AppUI.modal.close('#removeModal');
 
           } else {
 

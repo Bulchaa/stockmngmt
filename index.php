@@ -307,6 +307,17 @@ switch (ENVIRONMENT)
 
 /*
  * --------------------------------------------------------------------
+ * LOAD ENVIRONMENT VARIABLES
+ * --------------------------------------------------------------------
+ *
+ * Load .env file into $_ENV and getenv() before bootstrapping
+ */
+if (file_exists(FCPATH . '.env')) {
+    require_once FCPATH . 'application/config/env.php';
+}
+
+/*
+ * --------------------------------------------------------------------
  * LOAD THE BOOTSTRAP FILE
  * --------------------------------------------------------------------
  *

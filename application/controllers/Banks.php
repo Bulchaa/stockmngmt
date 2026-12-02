@@ -53,11 +53,11 @@ class Banks extends Admin_Controller
 			$buttons = '';
 
 			if(in_array('updateSetting', $this->permission)) {
-				$buttons .= '<button type="button" class="btn btn-default" onclick="editBank('.$value['id'].')" data-toggle="modal" data-target="#editBankModal"><i class="fa fa-pencil"></i></button>';	
+				$buttons .= '<button type="button" class="btn btn-default" onclick="editBank('.$value['id'].')" data-modal-open="#editBankModal"><i class="fa fa-pencil"></i></button>';	
 			}
 			
 			if(in_array('updateSetting', $this->permission)) {
-				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeBank('.$value['id'].')" data-toggle="modal" data-target="#removeBankModal"><i class="fa fa-trash"></i></button>
+				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeBank('.$value['id'].')" data-modal-open="#removeBankModal"><i class="fa fa-trash"></i></button>
 				';
 			}				
 

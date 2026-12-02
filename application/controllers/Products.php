@@ -51,7 +51,7 @@ class Products extends Admin_Controller
             }
 
             if(in_array('deleteProduct', $this->permission)) { 
-    			$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-toggle="modal" data-target="#removeModal"><i class="fa fa-trash"></i></button>';
+    			$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-modal-open="#removeModal"><i class="fa fa-trash"></i></button>';
             }
 			
 

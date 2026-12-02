@@ -38,27 +38,15 @@ $this->load->model('model_customers');
 	/*
 	* Sends an SMS receipt to the customer and logs the result.
 	* Non-blocking: if SMS is disabled or fails, order operations continue.
+	* Configuration is now handled backend-only via ENV/system_settings.
 	*/
 	private function sendOrderSms($order_id, $bill_no, $phone, $message, $sms_type)
 	{
-		if(empty($phone)) {
+		if (empty($phone)) {
 			return false;
 		}
 
-		$company = $this->model_company->getCompanyData(1);
-		$enabled = isset($company['sms_enabled']) ? (int)$company['sms_enabled'] : 0;
-		if($enabled != 1) {
-			return false;
-		}
-
-		if(empty($company['sms_token'])) {
-			return false;
-		}
-
-		$this->config->set_item('geezsms_token', $company['sms_token']);
-		$this->config->set_item('geezsms_shortcode', isset($company['sms_shortcode']) ? $company['sms_shortcode'] : '');
-		$this->config->set_item('geezsms_enabled', $enabled);
-
+		// Library now reads config from ENV/system_settings internally
 		$sent = $this->geezsms->send($phone, $message);
 		$api_response = $this->geezsms->last_response;
 		$api_response_text = (is_array($api_response)) ? json_encode($api_response) : (string)$api_response;
@@ -71,7 +59,7 @@ $this->load->model('model_customers');
 			'sms_type' => $sms_type,
 			'status' => ($sent) ? 1 : 0,
 			'api_response' => $api_response_text,
-			'created_at' => strtotime(date('Y-m-d h:i:s a')),
+			'created_at' => time(),
 		);
 		$this->model_sms->logSms($log);
 
@@ -142,7 +130,7 @@ public function in()
                         }
 
 			if(in_array('deleteOrder', $this->permission)) {
-				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-toggle="modal" data-target="#removeModal"><i class="fa fa-trash"></i></button>';
+				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-modal-open="#removeModal"><i class="fa fa-trash"></i></button>';
 			}
 
 			if($value['paid_status'] == 2) {
@@ -208,7 +196,7 @@ public function in()
                         }
 
 			if(in_array('deleteOrder', $this->permission)) {
-				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-toggle="modal" data-target="#removeModal"><i class="fa fa-trash"></i></button>';
+				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-modal-open="#removeModal"><i class="fa fa-trash"></i></button>';
 			}
 
 			if($value['paid_status'] == 2) {
@@ -275,7 +263,7 @@ public function in()
                         }
 
 			if(in_array('deleteOrder', $this->permission)) {
-				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-toggle="modal" data-target="#removeModal"><i class="fa fa-trash"></i></button>';
+				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-modal-open="#removeModal"><i class="fa fa-trash"></i></button>';
 			}
 
 			if($value['paid_status'] == 2) {
@@ -1381,7 +1369,9 @@ if($order_data['paid_status'] == 2) {
 	}
 
 	/*
-	* Test endpoint to send a single SMS to verify the GeeSMS integration
+	* Test endpoint to send a single SMS to verify the GeeSMS integration.
+	* Configuration is backend-only (ENV/system_settings). 
+	* Expected POST: phone, message
 	*/
 	public function send_test_sms()
 	{
@@ -1389,32 +1379,24 @@ if($order_data['paid_status'] == 2) {
             redirect('dashboard', 'refresh');
         }
 
-		$company = $this->model_company->getCompanyData(1);
 		$phone = $this->input->post('phone');
 		$message = $this->input->post('message');
-		$token = $this->input->post('token');
-		$shortcode = $this->input->post('shortcode');
 
 		if(empty($phone) || empty($message)) {
 			echo json_encode(array('success' => false, 'message' => 'Phone and message are required.'));
 			return;
 		}
 
-		if(empty($token)) {
-			$token = isset($company['sms_token']) ? $company['sms_token'] : '';
-		}
-		if(empty($shortcode)) {
-			$shortcode = isset($company['sms_shortcode']) ? $company['sms_shortcode'] : '';
-		}
-
-		if(empty($token)) {
-			echo json_encode(array('success' => false, 'message' => 'No API token configured. Enter your GeeSMS token first.'));
+		// Check if SMS is configured
+		if (!$this->geezsms->is_ready()) {
+			$config_status = $this->geezsms->get_config_status();
+			echo json_encode(array(
+				'success' => false, 
+				'message' => 'SMS not configured. Set GEEZSMS_TOKEN in .env or system_settings.',
+				'config_status' => $config_status
+			));
 			return;
 		}
-
-		$this->config->set_item('geezsms_token', $token);
-		$this->config->set_item('geezsms_shortcode', $shortcode);
-		$this->config->set_item('geezsms_enabled', 1);
 
 		$sent = $this->geezsms->send($phone, $message);
 

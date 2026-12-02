@@ -282,7 +282,7 @@ if (!is_array($users_data)) {
                 <div class="modal-dialog" role="document">
                   <div class="modal-content">
                     <div class="modal-header bg-red">
-                      <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
+                      <button type="button" class="close" data-modal-close><span aria-hidden="true">&times;</span></button>
                       <h4 class="modal-title"><i class="fa fa-exclamation-triangle"></i> Telebirr Payment Confirmation</h4>
                     </div>
                     <div class="modal-body">
@@ -290,7 +290,7 @@ if (!is_array($users_data)) {
                       <strong>Do you want to continue and accept this transaction?</strong>
                     </div>
                     <div class="modal-footer">
-                      <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                      <button type="button" class="btn btn-default" data-modal-close>Cancel</button>
                       <button type="button" class="btn btn-danger" id="tdm_continue_btn">Continue</button>
                     </div>
                   </div>
@@ -624,7 +624,7 @@ if (!is_array($users_data)) {
             detailsHtml += '<div class="alert alert-info" style="margin-bottom:6px; padding:8px;">Transaction: ' + response.amount + ' on ' + response.payment_date.split(' ')[0] + ' by ' + response.payer_name + ' (' + response.payer_phone + ').</div>';
             $("#tdm_details").html(detailsHtml);
             $("#telebirr_verify_status").html('<span class="text-warning"><i class="fa fa-exclamation-triangle"></i> Transaction has issues. Please review.</span>');
-            $("#telebirrDangerModal").modal('show');
+            AppUI.modal.open('#telebirrDangerModal');
           } else {
             telebirrVerified = true;
             var datePart = response.payment_date.split(' ')[0];
@@ -658,7 +658,7 @@ if (!is_array($users_data)) {
   $("#tdm_continue_btn").on('click', function() {
     telebirrVerified = true;
     $("#save_btn").prop('disabled', false);
-    $("#telebirrDangerModal").modal('hide');
+    AppUI.modal.close('#telebirrDangerModal');
     $("#telebirr_verify_status").html('<span class="text-warning"><i class="fa fa-exclamation-triangle"></i> Transaction accepted with warnings (manual override).</span>');
   });
 

@@ -117,7 +117,7 @@ $this->load->view('templates/partials/page_start', array(
         $('#cfg_edit_category').val(d.category);
         $('#cfg_edit_is_default').val(d.is_default);
         $('#cfg_edit_is_active').val(d.is_active);
-        $('#cfg_editBankModal').modal('show');
+        AppUI.modal.open('#cfg_editBankModal');
       },
       error: function(){ alert('Failed to fetch bank data.'); }
     });
@@ -126,7 +126,7 @@ $this->load->view('templates/partials/page_start', array(
   $(document).on('click', '.cfg_remove_bank', function(){
     $('#cfg_removeBankForm').find('input[name="id"]').remove();
     $('#cfg_removeBankForm').append('<input type="hidden" name="id" value="'+$(this).data('id')+'">');
-    $('#cfg_removeBankModal').modal('show');
+    AppUI.modal.open('#cfg_removeBankModal');
   });
 
   $('#cfg_createBankForm').on('submit', function(e){
@@ -141,7 +141,7 @@ $this->load->view('templates/partials/page_start', array(
         if(resp.success){
           $('#cfg_bank_messages').html('<div class="alert alert-success alert-dismissible"><button type="button" class="close" data-dismiss="alert">&times;</button><i class="fa fa-check"></i> '+resp.messages+'</div>');
           form.trigger('reset');
-          $('#cfg_addBankModal').modal('hide');
+          AppUI.modal.close('#cfg_addBankModal');
           if(cfg_manageTable) { cfg_manageTable.ajax.reload(); }
         } else {
           $('#cfg_bank_messages').html('<div class="alert alert-danger alert-dismissible"><button type="button" class="close" data-dismiss="alert">&times;</button><i class="fa fa-times"></i> '+resp.messages+'</div>');
@@ -162,7 +162,7 @@ $this->load->view('templates/partials/page_start', array(
       success: function(resp){
         if(resp.success){
           $('#cfg_bank_messages').html('<div class="alert alert-success alert-dismissible"><button type="button" class="close" data-dismiss="alert">&times;</button><i class="fa fa-check"></i> '+resp.messages+'</div>');
-          $('#cfg_editBankModal').modal('hide');
+          AppUI.modal.close('#cfg_editBankModal');
           if(cfg_manageTable) { cfg_manageTable.ajax.reload(); }
         } else {
           $('#cfg_bank_messages').html('<div class="alert alert-danger alert-dismissible"><button type="button" class="close" data-dismiss="alert">&times;</button><i class="fa fa-times"></i> '+resp.messages+'</div>');
@@ -183,7 +183,7 @@ $this->load->view('templates/partials/page_start', array(
       success: function(resp){
         if(resp.success){
           $('#cfg_bank_messages').html('<div class="alert alert-success alert-dismissible"><button type="button" class="close" data-dismiss="alert">&times;</button><i class="fa fa-check"></i> '+resp.messages+'</div>');
-          $('#cfg_removeBankModal').modal('hide');
+          AppUI.modal.close('#cfg_removeBankModal');
           if(cfg_manageTable) { cfg_manageTable.ajax.reload(); }
         } else {
           $('#cfg_bank_messages').html('<div class="alert alert-danger alert-dismissible"><button type="button" class="close" data-dismiss="alert">&times;</button><i class="fa fa-times"></i> '+resp.messages+'</div>');

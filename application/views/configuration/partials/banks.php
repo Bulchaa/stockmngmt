@@ -2,7 +2,7 @@
   <?php $this->load->view('templates/partials/card_head', array(
     'ct_title'    => 'Payment Accounts',
     'ct_subtitle' => 'Banks and mobile money used on order payments',
-    'ct_action'   => '<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#cfg_addBankModal"><i class="fa fa-plus"></i> Add Payment Account</button>',
+    'ct_action'   => '<button type="button" class="btn btn-primary" data-modal-open="#cfg_addBankModal"><i class="fa fa-plus"></i> Add Payment Account</button>',
   )); ?>
   <div class="box-body">
     <div id="cfg_bank_messages"></div>
@@ -27,7 +27,7 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-modal-close><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title"><i class="fa fa-plus"></i> Add Payment Account</h4>
       </div>
       <form role="form" action="<?php echo base_url('banks/create') ?>" method="post" id="cfg_createBankForm">
@@ -65,7 +65,7 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-modal-close>Close</button>
           <button type="submit" class="btn btn-primary">Save</button>
         </div>
       </form>
@@ -78,7 +78,7 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-modal-close><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title"><i class="fa fa-pencil"></i> Edit Payment Account</h4>
       </div>
       <form role="form" action="<?php echo base_url('banks/update') ?>" method="post" id="cfg_updateBankForm">
@@ -117,7 +117,7 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-modal-close>Close</button>
           <button type="submit" class="btn btn-primary">Update</button>
         </div>
       </form>
@@ -130,13 +130,13 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-modal-close><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title"><i class="fa fa-trash"></i> Remove Payment Account</h4>
       </div>
       <form role="form" action="<?php echo base_url('banks/remove') ?>" method="post" id="cfg_removeBankForm">
         <div class="modal-body"><p>Are you sure you want to remove this payment account?</p></div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-modal-close>Close</button>
           <button type="submit" class="btn btn-danger">Remove</button>
         </div>
       </form>

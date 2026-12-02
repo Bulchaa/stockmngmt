@@ -13,7 +13,7 @@ $this->load->view('templates/partials/page_start', array(
 		'Brands' => NULL,
 	),
 	'pt_action'      => $can_create
-		? '<button class="btn btn-primary" data-toggle="modal" data-target="#addBrandModal"><i class="fa fa-plus"></i> Add Brand</button>'
+		? '<button class="btn btn-primary" data-modal-open="#addBrandModal"><i class="fa fa-plus"></i> Add Brand</button>'
 		: '',
 ));
 ?>
@@ -48,7 +48,7 @@ $this->load->view('templates/partials/page_start', array(
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+        <button type="button" class="close" data-modal-close aria-label="Close"><span aria-hidden="true">×</span></button>
         <h4 class="modal-title">Add Brand</h4>
       </div>
 
@@ -70,7 +70,7 @@ $this->load->view('templates/partials/page_start', array(
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-modal-close>Close</button>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
 
@@ -88,7 +88,7 @@ $this->load->view('templates/partials/page_start', array(
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+        <button type="button" class="close" data-modal-close aria-label="Close"><span aria-hidden="true">×</span></button>
         <h4 class="modal-title">Edit Brand</h4>
       </div>
 
@@ -111,7 +111,7 @@ $this->load->view('templates/partials/page_start', array(
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-modal-close>Close</button>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
 
@@ -129,7 +129,7 @@ $this->load->view('templates/partials/page_start', array(
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+        <button type="button" class="close" data-modal-close aria-label="Close"><span aria-hidden="true">×</span></button>
         <h4 class="modal-title">Remove Brand</h4>
       </div>
 
@@ -141,7 +141,7 @@ $this->load->view('templates/partials/page_start', array(
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-modal-close>Close</button>
           <button type="submit" class="btn btn-danger"><i class="fa fa-trash"></i> Remove</button>
         </div>
       </form>
@@ -191,7 +191,7 @@ $(document).ready(function() {
 
 
           // hide the modal
-          $("#addBrandModal").modal('hide');
+          AppUI.modal.close('#addBrandModal');
 
           // reset the form
           $("#createBrandForm")[0].reset();
@@ -262,7 +262,7 @@ function editBrand(id)
 
 
               // hide the modal
-              $("#editBrandModal").modal('hide');
+              AppUI.modal.close('#editBrandModal');
               // reset the form 
               $("#updateBrandForm .form-group").removeClass('has-error').removeClass('has-success');
 
@@ -323,7 +323,7 @@ function removeBrand(id)
             '</div>');
 
             // hide the modal
-            $("#removeBrandModal").modal('hide');
+            AppUI.modal.close('#removeBrandModal');
 
           } else {
 

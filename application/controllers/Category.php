@@ -60,11 +60,11 @@ class Category extends Admin_Controller
 			$buttons = '';
 
 			if(in_array('updateCategory', $this->permission)) {
-				$buttons .= '<button type="button" class="btn btn-default" onclick="editFunc('.$value['id'].')" data-toggle="modal" data-target="#editModal"><i class="fa fa-pencil"></i></button>';
+				$buttons .= '<button type="button" class="btn btn-default" onclick="editFunc('.$value['id'].')" data-modal-open="#editModal"><i class="fa fa-pencil"></i></button>';
 			}
 
 			if(in_array('deleteCategory', $this->permission)) {
-				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-toggle="modal" data-target="#removeModal"><i class="fa fa-trash"></i></button>';
+				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-modal-open="#removeModal"><i class="fa fa-trash"></i></button>';
 			}
 				
 

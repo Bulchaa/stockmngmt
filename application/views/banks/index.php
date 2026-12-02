@@ -9,7 +9,7 @@ $this->load->view('templates/partials/page_start', array(
     'Payment Accounts'  => NULL,
   ),
   'pt_action'      => in_array('updateSetting', $user_permission)
-    ? '<button class="btn btn-primary" data-toggle="modal" data-target="#addBankModal"><i class="fa fa-plus"></i> Add Payment Account</button>'
+    ? '<button class="btn btn-primary" data-modal-open="#addBankModal"><i class="fa fa-plus"></i> Add Payment Account</button>'
     : '',
 ));
 ?>
@@ -47,7 +47,7 @@ $this->load->view('templates/partials/page_start', array(
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-modal-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title">Add Payment Account</h4>
       </div>
 
@@ -95,7 +95,7 @@ $this->load->view('templates/partials/page_start', array(
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-modal-close>Close</button>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
 
@@ -113,7 +113,7 @@ $this->load->view('templates/partials/page_start', array(
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-modal-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title">Edit Payment Account</h4>
       </div>
 
@@ -162,7 +162,7 @@ $this->load->view('templates/partials/page_start', array(
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-modal-close>Close</button>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
 
@@ -180,7 +180,7 @@ $this->load->view('templates/partials/page_start', array(
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-modal-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title">Remove Payment Account</h4>
       </div>
 
@@ -189,7 +189,7 @@ $this->load->view('templates/partials/page_start', array(
           <p>Do you really want to remove?</p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-modal-close>Close</button>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
       </form>
@@ -239,7 +239,7 @@ $(document).ready(function() {
 
 
           // hide the modal
-          $("#addBankModal").modal('hide');
+          AppUI.modal.close('#addBankModal');
 
           // reset the form
           $("#createBankForm")[0].reset();
@@ -315,7 +315,7 @@ function editBank(id)
 
 
               // hide the modal
-              $("#editBankModal").modal('hide');
+              AppUI.modal.close('#editBankModal');
               // reset the form 
               $("#updateBankForm .form-group").removeClass('has-error').removeClass('has-success');
 
@@ -376,7 +376,7 @@ function removeBank(id)
             '</div>');
 
             // hide the modal
-            $("#removeBankModal").modal('hide');
+            AppUI.modal.close('#removeBankModal');
 
           } else {
 

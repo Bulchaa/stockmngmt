@@ -10,7 +10,7 @@ $this->load->view('templates/partials/page_start', array(
     'Home'       => base_url('dashboard'),
     'Attributes' => NULL,
   ),
-  'pt_action'      => '<button class="btn btn-primary" data-toggle="modal" data-target="#addModal"><i class="fa fa-plus"></i> Add Attribute</button>',
+  'pt_action'      => '<button class="btn btn-primary" data-modal-open="#addModal"><i class="fa fa-plus"></i> Add Attribute</button>',
 ));
 ?>
 
@@ -43,7 +43,7 @@ $this->load->view('templates/partials/page_start', array(
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-modal-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title">Add Attribute</h4>
       </div>
 
@@ -65,7 +65,7 @@ $this->load->view('templates/partials/page_start', array(
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-modal-close>Close</button>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
 
@@ -81,7 +81,7 @@ $this->load->view('templates/partials/page_start', array(
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-modal-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title">Edit Store</h4>
       </div>
 
@@ -104,7 +104,7 @@ $this->load->view('templates/partials/page_start', array(
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-modal-close>Close</button>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
 
@@ -120,7 +120,7 @@ $this->load->view('templates/partials/page_start', array(
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="close" data-modal-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title">Remove Attribute</h4>
       </div>
 
@@ -129,7 +129,7 @@ $this->load->view('templates/partials/page_start', array(
           <p>Do you really want to remove?</p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-modal-close>Close</button>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
       </form>
@@ -181,7 +181,7 @@ $(document).ready(function() {
 
 
           // hide the modal
-          $("#addModal").modal('hide');
+          AppUI.modal.close('#addModal');
 
           // reset the form
           $("#createForm")[0].reset();
@@ -252,7 +252,7 @@ function editFunc(id)
 
 
               // hide the modal
-              $("#editModal").modal('hide');
+              AppUI.modal.close('#editModal');
               // reset the form 
               $("#updateForm .form-group").removeClass('has-error').removeClass('has-success');
 
@@ -314,7 +314,7 @@ function removeFunc(id)
             '</div>');
 
             // hide the modal
-            $("#removeModal").modal('hide');
+            AppUI.modal.close('#removeModal');
 
           } else {
 

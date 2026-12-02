@@ -142,7 +142,7 @@ $data2 = $this->model_reports->getPaymentsDataByDate($date_from, $date_to);
                         }
 
 			if(in_array('deleteOrder', $this->permission)) {
-				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-toggle="modal" data-target="#removeModal"><i class="fa fa-trash"></i></button>';
+				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-modal-open="#removeModal"><i class="fa fa-trash"></i></button>';
 			}
 
 			if($value['paid_status'] == 2) {
@@ -205,7 +205,7 @@ $data2 = $this->model_reports->getPaymentsData();
                         }
 
 			if(in_array('deleteOrder', $this->permission)) {
-				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-toggle="modal" data-target="#removeModal"><i class="fa fa-trash"></i></button>';
+				$buttons .= ' <button type="button" class="btn btn-default" onclick="removeFunc('.$value['id'].')" data-modal-open="#removeModal"><i class="fa fa-trash"></i></button>';
 			}
 
 			if($value['payment_status'] == 2) {

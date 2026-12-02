@@ -9,20 +9,20 @@
       <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
         <div>
           <div class="form-group">
-            <label>Company Name *</label>
-            <input type="text" class="form-control" name="company_name" placeholder="Company name" value="<?php echo $company_data['company_name'] ?>" autocomplete="off">
+            <label>Company Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" name="company_name" placeholder="Company name" value="<?php echo $company_data['company_name'] ?>" autocomplete="off" required>
           </div>
           <div class="form-group">
-            <label>Charge Amount (%)</label>
-            <input type="number" class="form-control" name="service_charge_value" placeholder="0" value="<?php echo $company_data['service_charge_value'] ?>" autocomplete="off">
+            <label>Service Charge (%)</label>
+            <input type="number" class="form-control" name="service_charge_value" placeholder="0" value="<?php echo $company_data['service_charge_value'] ?>" autocomplete="off" step="0.01" min="0">
           </div>
           <div class="form-group">
             <label>VAT (%)</label>
-            <input type="number" class="form-control" name="vat_charge_value" placeholder="0" value="<?php echo $company_data['vat_charge_value'] ?>" autocomplete="off">
+            <input type="number" class="form-control" name="vat_charge_value" placeholder="0" value="<?php echo $company_data['vat_charge_value'] ?>" autocomplete="off" step="0.01" min="0">
           </div>
           <div class="form-group">
-            <label>Address *</label>
-            <input type="text" class="form-control" name="address" placeholder="Address" value="<?php echo $company_data['address'] ?>" autocomplete="off">
+            <label>Address <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" name="address" placeholder="Address" value="<?php echo $company_data['address'] ?>" autocomplete="off" required>
           </div>
           <div class="form-group">
             <label>Phone</label>
@@ -35,8 +35,8 @@
         </div>
         <div>
           <div class="form-group">
-            <label>Message *</label>
-            <textarea class="form-control" id="cfg_message" name="message" rows="3"><?php echo $company_data['message'] ?></textarea>
+            <label>Message <span class="text-danger">*</span></label>
+            <textarea class="form-control" id="cfg_message" name="message" rows="3" required><?php echo $company_data['message'] ?></textarea>
           </div>
           <div class="form-group">
             <label for="cfg_website"><i class="fa fa-globe" style="color:#006a00;"></i> Website</label>
@@ -67,49 +67,21 @@
       </div>
 
       <hr />
-      <h4><i class="fa fa-envelope"></i> SMS Settings (GeeSMS)</h4>
-      <p class="text-sm text-slate-500">API token from <a href="https://geezsms.com/#/api" target="_blank">geezsms.com/#/api</a></p>
+      <h4><i class="fa fa-print"></i> Receipt & Printing</h4>
+      <p class="text-sm text-slate-500">Configure receipt printer and paper size in the <a href="#tab-printer" data-toggle="tab">Printer</a> and <a href="#tab-paper" data-toggle="tab">Paper Size</a> tabs.</p>
 
-      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
-        <div>
-          <div class="form-group">
-            <label>Enable SMS</label>
-            <select class="form-control" name="sms_enabled">
-              <option value="0" <?php if(isset($company_data['sms_enabled']) && $company_data['sms_enabled'] == 0) echo "selected"; ?>>Disabled</option>
-              <option value="1" <?php if(isset($company_data['sms_enabled']) && $company_data['sms_enabled'] == 1) echo "selected"; ?>>Enabled</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <div class="form-group">
-            <label>GeeSMS API Token</label>
-            <input type="text" class="form-control" name="sms_token" placeholder="API token" value="<?php echo isset($company_data['sms_token']) ? $company_data['sms_token'] : '' ?>" autocomplete="off">
-          </div>
-        </div>
-        <div>
-          <div class="form-group">
-            <label>Shortcode ID (optional)</label>
-            <input type="text" class="form-control" name="sms_shortcode" placeholder="Shortcode ID" value="<?php echo isset($company_data['sms_shortcode']) ? $company_data['sms_shortcode'] : '' ?>" autocomplete="off">
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
-        <div>
-          <button type="button" class="btn btn-info btn-sm" id="cfg_test_sms_btn"><i class="fa fa-flask"></i> Send Test SMS</button>
-          <span id="cfg_test_sms_result"></span>
-        </div>
-      </div>
-      <div id="cfg_test_sms_fields" class="mt-2.5 grid grid-cols-1 gap-3 md:grid-cols-12" style="display:none;">
-        <div class="md:col-span-3">
-          <input type="text" class="form-control" id="cfg_test_phone" placeholder="Test phone (0911...)" autocomplete="off">
-        </div>
-        <div class="md:col-span-4">
-          <input type="text" class="form-control" id="cfg_test_message" placeholder="Test message" value="Test SMS from our store. This is a test." autocomplete="off">
-        </div>
-        <div class="md:col-span-2">
-          <button type="button" class="btn btn-success btn-sm" id="cfg_send_test_sms_btn">Send</button>
-        </div>
+      <div class="alert alert-info">
+        <i class="fa fa-info-circle"></i>
+        <strong>SMS Configuration:</strong> SMS settings (GeeSMS API token, shortcode) are now managed via <strong>backend configuration only</strong> for security.
+        <br>Set the following environment variables on your server:
+        <ul class="mb-0 mt-2">
+          <li><code>GEEZSMS_ENABLED=1</code></li>
+          <li><code>GEEZSMS_TOKEN=your_api_token_here</code></li>
+          <li><code>GEEZSMS_SHORTCODE=Soora</code> (optional)</li>
+          <li><code>GEEZSMS_API_URL=https://api.geezsms.com/api/v1/sms/send</code> (optional)</li>
+          <li><code>GEEZSMS_SENDER=YerooPrint</code> (optional)</li>
+        </ul>
+        Or configure via <code>system_settings</code> table (admin only, not in UI).
       </div>
 
     </div>
