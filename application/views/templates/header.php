@@ -8,7 +8,7 @@
   <!-- Tell the browser to be responsive to screen width -->
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
 
-  <!-- Legacy Bootstrap base (kept only for plugin + glyphicon font compatibility) -->
+  <!-- Legacy Bootstrap base (kept only for plugin compatibility — modals, tabs, dropdowns, plugin form controls; all icons now come from Font Awesome) -->
   <link rel="stylesheet" href="<?php echo base_url('assets/bower_components/bootstrap/dist/css/bootstrap.min.css') ?>">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="<?php echo base_url('assets/bower_components/font-awesome/css/font-awesome.min.css') ?>">

@@ -181,7 +181,7 @@ $(document).ready(function() {
         if(response.success === true) {
           $("#messages").html('<div class="alert alert-success alert-dismissible" role="alert">'+
             '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-            '<strong> <span class="glyphicon glyphicon-ok-sign"></span> </strong>'+response.messages+
+            '<strong> <span class="fa fa-check-circle"></span> </strong>'+response.messages+
           '</div>');
 
 
@@ -209,7 +209,7 @@ $(document).ready(function() {
           } else {
             $("#messages").html('<div class="alert alert-warning alert-dismissible" role="alert">'+
               '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-              '<strong> <span class="glyphicon glyphicon-exclamation-sign"></span> </strong>'+response.messages+
+              '<strong> <span class="fa fa-exclamation-triangle"></span> </strong>'+response.messages+
             '</div>');
           }
         }
@@ -252,7 +252,7 @@ function editFunc(id)
             if(response.success === true) {
               $("#messages").html('<div class="alert alert-success alert-dismissible" role="alert">'+
                 '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-                '<strong> <span class="glyphicon glyphicon-ok-sign"></span> </strong>'+response.messages+
+                '<strong> <span class="fa fa-check-circle"></span> </strong>'+response.messages+
               '</div>');
 
 
@@ -278,7 +278,7 @@ function editFunc(id)
               } else {
                 $("#messages").html('<div class="alert alert-warning alert-dismissible" role="alert">'+
                   '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-                  '<strong> <span class="glyphicon glyphicon-exclamation-sign"></span> </strong>'+response.messages+
+                  '<strong> <span class="fa fa-exclamation-triangle"></span> </strong>'+response.messages+
                 '</div>');
               }
             }
@@ -315,7 +315,7 @@ function removeFunc(id)
           if(response.success === true) {
             $("#messages").html('<div class="alert alert-success alert-dismissible" role="alert">'+
               '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-              '<strong> <span class="glyphicon glyphicon-ok-sign"></span> </strong>'+response.messages+
+              '<strong> <span class="fa fa-check-circle"></span> </strong>'+response.messages+
             '</div>');
 
             // hide the modal
@@ -325,7 +325,7 @@ function removeFunc(id)
 
             $("#messages").html('<div class="alert alert-warning alert-dismissible" role="alert">'+
               '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>'+
-              '<strong> <span class="glyphicon glyphicon-exclamation-sign"></span> </strong>'+response.messages+
+              '<strong> <span class="fa fa-exclamation-triangle"></span> </strong>'+response.messages+
             '</div>'); 
           }
         }

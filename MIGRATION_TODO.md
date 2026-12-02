@@ -344,10 +344,13 @@ renders the date-range title; `reports` year POST OK; `company` form action now 
 **Pre-existing issues discovered in 4f (NOT caused by the migration):**
 - [x] ~~`reports/sales.php` `foreach ($total …)` on null~~ → **fixed above**
 - [x] ~~`reports/sales.php` customer lookup on null~~ → **fixed above**
-- [ ] **Leftover from 4a:** `glyphicon glyphicon-*` strings still inside the inline AJAX alert JS of
+- [x] ~~**Leftover from 4a:** `glyphicon glyphicon-*` strings in the inline AJAX alert JS of
       `category`, `stores`, `banks`, `attributes/{index,addvalue}` (30 occurrences) and 5
-      `<i class="glyphicon …">` icons in `templates/side_menubar.php` → **swap to `fa fa-*` next**
-      (blocks the Phase 2 exit grep)
+      `<i class="glyphicon …">` icons in `templates/side_menubar.php`~~ → **swapped to `fa fa-*`
+      (`check-circle` / `exclamation-triangle`, sidebar: `tags`, `plus-circle`, `envelope`,
+      `bar-chart`, `sign-out`); `header.php` comment updated. `Select-String glyphicon` over
+      `application/views` now returns 0, and the rendered HTML of 10 pages contains no
+      `glyphicon`.**
 
 ### 4g. Finish & shell leftovers
 - [ ] `dashboard.php` — remove remaining legacy classes (currently MIXED)

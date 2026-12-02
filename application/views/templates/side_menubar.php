@@ -86,7 +86,7 @@
         <?php if(in_array('createBrand', $user_permission) || in_array('updateBrand', $user_permission) || in_array('viewBrand', $user_permission) || in_array('deleteBrand', $user_permission)): ?>
           <li id="brandNav">
             <a href="<?php echo base_url('brands/') ?>">
-              <i class="glyphicon glyphicon-tags"></i> <span>Brands</span>
+              <i class="fa fa-tags"></i> <span>Brands</span>
             </a>
           </li>
         <?php endif; ?>
@@ -160,7 +160,7 @@
         <?php if(in_array('createOrder', $user_permission)): ?>
           <li id="processNav">
             <a href="<?php echo base_url('orders/process/') ?>">
-              <i class="glyphicon glyphicon-plus-sign"></i> <span>Order Process / የትዕዛዞች ሂደት</span>
+              <i class="fa fa-plus-circle"></i> <span>Order Process / የትዕዛዞች ሂደት</span>
             </a>
           </li>
         <?php endif; ?>
@@ -168,7 +168,7 @@
         <?php if(in_array('viewOrder', $user_permission)): ?>
           <li id="smsLogNav">
             <a href="<?php echo base_url('orders/sms_log') ?>">
-              <i class="glyphicon glyphicon-envelope"></i> <span>SMS Log</span>
+              <i class="fa fa-envelope"></i> <span>SMS Log</span>
             </a>
           </li>
         <?php endif; ?>
@@ -176,7 +176,7 @@
         <?php if(in_array('viewReports', $user_permission)): ?>
           <li class="treeview" id="MainreportNav">
             <a href="#">
-              <i class="glyphicon glyphicon-stats"></i> <span>Reports / ሪፖርቶች</span>
+              <i class="fa fa-bar-chart"></i> <span>Reports / ሪፖርቶች</span>
               <span class="pull-right-container">
                 <i class="fa fa-angle-left"></i>
               </span>
@@ -201,7 +201,7 @@
       <!-- user permission info -->
       <li class="mt-4 border-t border-white/10 pt-3">
         <a href="<?php echo base_url('auth/logout') ?>" class="!text-rose-300 hover:!bg-rose-500/10 hover:!text-rose-200">
-          <i class="glyphicon glyphicon-log-out"></i> <span>Logout</span>
+          <i class="fa fa-sign-out"></i> <span>Logout</span>
         </a>
       </li>
 
