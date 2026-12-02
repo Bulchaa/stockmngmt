@@ -1,11 +1,11 @@
 <div class="box box-primary">
-  <div class="box-header with-border">
-    <h3 class="box-title"><i class="fa fa-university"></i> Payment Accounts</h3>
-  </div>
+  <?php $this->load->view('templates/partials/card_head', array(
+    'ct_title'    => 'Payment Accounts',
+    'ct_subtitle' => 'Banks and mobile money used on order payments',
+    'ct_action'   => '<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#cfg_addBankModal"><i class="fa fa-plus"></i> Add Payment Account</button>',
+  )); ?>
   <div class="box-body">
     <div id="cfg_bank_messages"></div>
-    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#cfg_addBankModal"><i class="fa fa-plus"></i> Add Payment Account</button>
-    <br /><br />
     <table id="cfg_manageTable" class="table table-bordered table-striped">
       <thead>
         <tr>
@@ -26,7 +26,7 @@
 <div class="modal fade" tabindex="-1" role="dialog" id="cfg_addBankModal">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
-      <div class="modal-header bg-blue">
+      <div class="modal-header">
         <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title"><i class="fa fa-plus"></i> Add Payment Account</h4>
       </div>
@@ -77,7 +77,7 @@
 <div class="modal fade" tabindex="-1" role="dialog" id="cfg_editBankModal">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
-      <div class="modal-header bg-yellow">
+      <div class="modal-header">
         <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title"><i class="fa fa-pencil"></i> Edit Payment Account</h4>
       </div>
@@ -129,7 +129,7 @@
 <div class="modal fade" tabindex="-1" role="dialog" id="cfg_removeBankModal">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
-      <div class="modal-header bg-red">
+      <div class="modal-header">
         <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title"><i class="fa fa-trash"></i> Remove Payment Account</h4>
       </div>

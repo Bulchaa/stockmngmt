@@ -171,7 +171,7 @@ converted pages, div balance 0, validation-error styling confirmed by POSTing em
 
 **Known pre-existing issues found (NOT caused by the migration) — fix when their phase arrives:**
 - [ ] `products/create.php` — one extra `</div>` in legacy markup (delta −1) → fix in **4d**
-- [ ] `reports/sales.php:191` — `foreach ($total …)` on null when no sales data exist → guard in **4f**
+- [x] `reports/sales.php:191` — `foreach ($total …)` on null when no sales data exist → **fixed in 4f**
 
 ### 4c. Customers ✅ DONE — all converted & verified
 - [x] `customers/index.php` (server-rendered table, Add Customer gated by `createCustomer`,
@@ -303,23 +303,51 @@ Full regression crawl → **41 of 42 clean** (only `reports/sales` remains — k
       `process()` renders `orders/process`) and it references a nonexistent AJAX endpoint
       `orders/fetchOrdersProcessbyDate` → **dead-file decision in Part 3** (convert-and-wire,
       or delete)
-- [ ] `sales.php:185` uses the same `getCustomerData(customer_name)` lookup pattern → **4f**
+- [x] `sales.php:185` uses the same `getCustomerData(customer_name)` lookup pattern → **fixed in 4f**
 - [ ] `Model_customers::delete()` still deletes from the `users` table (see 4c) — affects the
       customer lookup above → **Part 3**
 - [ ] `Orders::process_update()` success/error redirects to `orders/process/<id>`, but
       `process()` takes no argument (extra segment is ignored) — harmless redirect to the list →
       cosmetic cleanup in **Part 3**
 
-### 4f. Reports & configuration
-- [ ] `reports/index.php`
-- [ ] `reports/sales.php`
-- [ ] `configuration/index.php`
-- [ ] `configuration/partials/company.php`
-- [ ] `configuration/partials/banks.php`
-- [ ] `configuration/partials/printer.php`
-- [ ] `configuration/partials/paper.php`
-- [ ] `company/index.php`
-- [ ] **Commit:** `Migrate reports & configuration views to Tailwind`
+### 4f. Reports & configuration ✅ DONE — all converted & verified
+- [x] `reports/index.php` (year-filter card + chart card + data table card; ChartJS block untouched)
+- [x] `reports/sales.php` (**custom splice** — date filter card, summary card with the 3 `info-box`
+      KPIs, dynamic "From … to …" results card; flash + `#messages` now come from `page_start`;
+      stray `</tr>` after the loop fixed so each row is properly closed)
+- [x] `configuration/index.php` (tab shell kept — Bootstrap tabs + all JS byte-identical)
+- [x] `configuration/partials/company.php` (2-col → `grid md:grid-cols-2`, SMS row → 3-col grid,
+      `#cfg_test_sms_fields` → `grid md:grid-cols-12` with col spans; unique `cfg_*` ids + label `for`)
+- [x] `configuration/partials/banks.php` (Add button moved into `card_head` action; `#cfg_bank_messages`
+      + all 3 modals untouched)
+- [x] `configuration/partials/printer.php` / `paper.php` (row/col → grid, label `for` attributes)
+- [x] `company/index.php` (+ explicit form action → `company` — old action was
+      `<?php base_url('company/update') ?>` with **no `echo`** *and* a nonexistent `update()` method;
+      it only worked because an empty action posts to the current URL. Styled `validation_errors()`;
+      duplicate `address`/`phone`/`country` ids on the social inputs → `website`/`facebook`/`telegram`;
+      nested `.row`/`.col-md-*` → Tailwind grid)
+- [x] **Bug fix — `reports/sales.php` date filter404:** the form posted to `report/sales` (no such
+      controller; route is `reports/sales`) → every "Filter By Date" click was a 404. Action now →
+      `reports/sales`, and the filter genuinely works (verified by POST).
+- [x] **Bug fix — `foreach ($total …)` on null** (the known 4b item) + the `getCustomerData` /
+      `getOrdersData` null lookups (the known 4e item): all three KPI sums and both customer-name
+      lookups are now guarded, and `$customer` / `$paid_types` / `$paid_status` are initialised so
+      unmatched codes no longer emit undefined-variable warnings.
+- [x] **Commit:** `Migrate reports & configuration views to Tailwind`
+
+**Verification:** 22-page crawl (converted + shell + still-legacy) → all clean except `sms`
+(wrong URL — the real route is `orders/sms_log`, which renders 200 / div delta 0); 0 PHP
+warnings on every converted page; div + form balance 0 everywhere; `reports/sales` POST filter
+renders the date-range title; `reports` year POST OK; `company` form action now posts to
+`company`; `npm run build:css` clean.
+
+**Pre-existing issues discovered in 4f (NOT caused by the migration):**
+- [x] ~~`reports/sales.php` `foreach ($total …)` on null~~ → **fixed above**
+- [x] ~~`reports/sales.php` customer lookup on null~~ → **fixed above**
+- [ ] **Leftover from 4a:** `glyphicon glyphicon-*` strings still inside the inline AJAX alert JS of
+      `category`, `stores`, `banks`, `attributes/{index,addvalue}` (30 occurrences) and 5
+      `<i class="glyphicon …">` icons in `templates/side_menubar.php` → **swap to `fa fa-*` next**
+      (blocks the Phase 2 exit grep)
 
 ### 4g. Finish & shell leftovers
 - [ ] `dashboard.php` — remove remaining legacy classes (currently MIXED)
@@ -434,4 +462,4 @@ Run alongside/after the UI work. Each item = its own commit.
 
 ---
 
-*Last updated: 2026-12-01 — before Phase 1 start.*
+*Last updated: 2026-12-02 — Phase 2 through §4f complete (4g pending).* 

@@ -1,67 +1,46 @@
+<?php
+$this->load->view('templates/partials/page_start', array(
+	'pt_eyebrow'     => 'Settings',
+	'pt_title'       => 'System',
+	'pt_small'       => 'Configuration',
+	'pt_description' => 'Company profile, payment accounts, receipt printer and paper size.',
+	'pt_breadcrumb'  => array(
+		'Home'                => base_url('dashboard'),
+		'System Configuration' => NULL,
+	),
+));
+?>
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <section class="content-header">
-      <h1>
-        System <small>Configuration</small>
-      </h1>
-      <ol class="breadcrumb">
-        <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-        <li class="active">System Configuration</li>
-      </ol>
-    </section>
+<div class="nav-tabs-custom">
+	<ul class="nav nav-tabs" role="tablist">
+		<li class="active"><a href="#tab-company" data-toggle="tab"><i class="fa fa-building"></i> Company</a></li>
+		<li><a href="#tab-banks" data-toggle="tab"><i class="fa fa-university"></i> Payment Accounts</a></li>
+		<li><a href="#tab-printer" data-toggle="tab"><i class="fa fa-print"></i> Printer</a></li>
+		<li><a href="#tab-paper" data-toggle="tab"><i class="fa fa-file-o"></i> Paper Size</a></li>
+	</ul>
 
-    <section class="content">
-      <div class="row">
-        <div class="col-md-12 col-xs-12">
+	<div class="tab-content">
 
-          <?php if($this->session->flashdata('success')): ?>
-            <div class="alert alert-success alert-dismissible" role="alert">
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <i class="fa fa-check-circle"></i> <?php echo $this->session->flashdata('success'); ?>
-            </div>
-          <?php endif; ?>
-          <?php if($this->session->flashdata('error')): ?>
-            <div class="alert alert-danger alert-dismissible" role="alert">
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <i class="fa fa-exclamation-triangle"></i> <?php echo $this->session->flashdata('error'); ?>
-            </div>
-          <?php endif; ?>
+		<div class="tab-pane <?php if($active_tab == 'company') echo 'active'; ?>" id="tab-company">
+			<?php echo $company_partial; ?>
+		</div>
 
-          <div class="nav-tabs-custom">
-            <ul class="nav nav-tabs" role="tablist">
-              <li class="active"><a href="#tab-company" data-toggle="tab"><i class="fa fa-building"></i> Company</a></li>
-              <li><a href="#tab-banks" data-toggle="tab"><i class="fa fa-university"></i> Payment Accounts</a></li>
-              <li><a href="#tab-printer" data-toggle="tab"><i class="fa fa-print"></i> Printer</a></li>
-              <li><a href="#tab-paper" data-toggle="tab"><i class="fa fa-file-o"></i> Paper Size</a></li>
-            </ul>
+		<div class="tab-pane <?php if($active_tab == 'banks') echo 'active'; ?>" id="tab-banks">
+			<?php echo $banks_partial; ?>
+		</div>
 
-            <div class="tab-content">
+		<div class="tab-pane <?php if($active_tab == 'printer') echo 'active'; ?>" id="tab-printer">
+			<?php echo $printer_partial; ?>
+		</div>
 
-              <div class="tab-pane <?php if($active_tab == 'company') echo 'active'; ?>" id="tab-company">
-                <?php echo $company_partial; ?>
-              </div>
+		<div class="tab-pane <?php if($active_tab == 'paper') echo 'active'; ?>" id="tab-paper">
+			<?php echo $paper_partial; ?>
+		</div>
 
-              <div class="tab-pane <?php if($active_tab == 'banks') echo 'active'; ?>" id="tab-banks">
-                <?php echo $banks_partial; ?>
-              </div>
+	</div>
+</div>
 
-              <div class="tab-pane <?php if($active_tab == 'printer') echo 'active'; ?>" id="tab-printer">
-                <?php echo $printer_partial; ?>
-              </div>
-
-              <div class="tab-pane <?php if($active_tab == 'paper') echo 'active'; ?>" id="tab-paper">
-                <?php echo $paper_partial; ?>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-  </div>
-  <!-- /.content-wrapper -->
+<?php $this->load->view('templates/partials/page_end'); ?>
 
 <script>
 (function(){

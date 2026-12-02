@@ -1,121 +1,92 @@
+<?php
+$this->load->view('templates/partials/page_start', array(
+	'pt_eyebrow'     => 'Insights',
+	'pt_title'       => 'Reports',
+	'pt_small'       => 'Overview',
+	'pt_description' => 'Order revenue collected per month for the selected year.',
+	'pt_breadcrumb'  => array(
+		'Home'    => base_url('dashboard'),
+		'Reports' => NULL,
+	),
+));
+?>
 
+<div class="box">
+	<?php $this->load->view('templates/partials/card_head', array(
+		'ct_title'    => 'Filter by year',
+		'ct_subtitle' => 'Pick the year you want to chart',
+	)); ?>
+	<div class="box-body">
+		<form class="flex flex-wrap items-end gap-4" action="<?php echo base_url('reports/') ?>" method="POST">
+			<div class="min-w-[180px]">
+				<label for="select_year" class="mb-1.5 block text-sm font-semibold text-slate-700">Year</label>
+				<select class="form-control" name="select_year" id="select_year">
+					<?php foreach ($report_years as $key => $value): ?>
+						<option value="<?php echo $value ?>" <?php if($value == $selected_year) { echo "selected"; } ?>><?php echo $value; ?></option>
+					<?php endforeach ?>
+				</select>
+			</div>
+			<button type="submit" class="btn btn-default">Submit</button>
+		</form>
+	</div>
+</div>
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-      <h1>
-        Reports
-      </h1>
-      <ol class="breadcrumb">
-        <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-        <li class="active">Reports</li>
-      </ol>
-    </section>
+<div class="box">
+	<?php $this->load->view('templates/partials/card_head', array(
+		'ct_title'    => 'Total Order Value - Report',
+		'ct_subtitle' => 'Gross amount of orders placed each month',
+	)); ?>
+	<div class="box-body">
+		<div class="chart">
+			<canvas id="barChart" style="height:250px"></canvas>
+		</div>
+	</div>
+</div>
 
-    <!-- Main content -->
-    <section class="content">
-      <!-- Small boxes (Stat box) -->
-      <div class="row">
+<div class="box">
+	<?php $this->load->view('templates/partials/card_head', array(
+		'ct_title'    => 'Total Paid Orders - Report Data',
+		'ct_subtitle' => 'Month-by-month breakdown for the selected year',
+	)); ?>
+	<div class="box-body">
+		<table id="datatables" class="table table-bordered table-striped">
+			<thead>
+			<tr>
+				<th>Month - Year</th>
+				<th>Amount</th>
+			</tr>
+			</thead>
+			<tbody>
 
-        <div class="col-md-12 col-xs-12">
-          <form class="form-inline" action="<?php echo base_url('reports/') ?>" method="POST">
-            <div class="form-group">
-              <label for="date">Year</label>
-              <select class="form-control" name="select_year" id="select_year">
-                <?php foreach ($report_years as $key => $value): ?>
-                  <option value="<?php echo $value ?>" <?php if($value == $selected_year) { echo "selected"; } ?>><?php echo $value; ?></option>
-                <?php endforeach ?>
-              </select>
-            </div>
-            <button type="submit" class="btn btn-default">Submit</button>
-          </form>
-        </div>
+				<?php foreach ($results as $k => $v): ?>
+					<tr>
+						<td><?php echo $k; ?></td>
+						<td><?php
 
-        <br /> <br />
+							echo $company_currency .' ' . $v;
+							//echo $v;
 
+						?></td>
+					</tr>
+				<?php endforeach ?>
 
-        <div class="col-md-12 col-xs-12">
+			</tbody>
+			<tbody>
+				<tr>
+					<th>Total Amount</th>
+					<th>
+						<?php //echo $company_currency . ' ' . array_sum($parking_data); ?>
+						<?php echo array_sum($results); ?>
+					</th>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
 
-          <?php if($this->session->flashdata('success')): ?>
-            <div class="alert alert-success alert-dismissible" role="alert">
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('success'); ?>
-            </div>
-          <?php elseif($this->session->flashdata('error')): ?>
-            <div class="alert alert-error alert-dismissible" role="alert">
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('error'); ?>
-            </div>
-          <?php endif; ?>
+<?php $this->load->view('templates/partials/page_end'); ?>
 
-          <div class="box">
-            <div class="box-header">
-              <h3 class="box-title">Total Parking - Report</h3>
-            </div>
-            <!-- /.box-header -->
-            <div class="box-body">
-              <div class="chart">
-                <canvas id="barChart" style="height:250px"></canvas>
-              </div>
-            </div>
-            <!-- /.box-body -->
-          </div>
-          <!-- /.box -->
-          <div class="box">
-            <div class="box-header">
-              <h3 class="box-title">Total Paid Orders - Report Data</h3>
-            </div>
-            <!-- /.box-header -->
-            <div class="box-body">
-              <table id="datatables" class="table table-bordered table-striped">
-                <thead>
-                <tr>
-                  <th>Month - Year</th>
-                  <th>Amount</th>
-                </tr>
-                </thead>
-                <tbody>
-
-                  <?php foreach ($results as $k => $v): ?>
-                    <tr>
-                      <td><?php echo $k; ?></td>
-                      <td><?php 
-                      
-                        echo $company_currency .' ' . $v;
-                        //echo $v;
-                      
-                      ?></td>
-                    </tr>
-                  <?php endforeach ?>
-                  
-                </tbody>
-                <tbody>
-                  <tr>
-                    <th>Total Amount</th>
-                    <th>
-                      <?php //echo $company_currency . ' ' . array_sum($parking_data); ?>
-                      <?php echo array_sum($results); ?>
-                    </th>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <!-- /.box-body -->
-          </div>
-          <!-- /.box -->
-        </div>
-        <!-- col-md-12 -->
-      </div>
-      <!-- /.row -->
-      
-
-    </section>
-    <!-- /.content -->
-  </div>
-  <!-- /.content-wrapper -->
-
-  <script type="text/javascript">
+<script type="text/javascript">
 
     $(document).ready(function() {
       $("#MainreportNav").addClass('active');
